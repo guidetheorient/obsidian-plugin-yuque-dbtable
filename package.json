@@ -1,0 +1,37 @@
+{
+  "name": "obsidian-yuque-database",
+  "version": "1.0.0",
+  "description": "Yuque-style multi-dimensional table for Obsidian",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "npm run check:css && npm test && node esbuild.config.mjs production",
+    "deploy": "node esbuild.config.mjs production && node deploy.js",
+    "preview": "node dev/build-preview.mjs",
+    "check:css": "node scripts/check-css-spec.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "test:ui": "node scripts/run-ui-tests.mjs"
+  },
+  "keywords": [],
+  "author": "chris",
+  "license": "MIT",
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "antd": "^6.7.2",
+    "dayjs": "^1.11.23",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "builtin-modules": "^5.5.0",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.14.4",
+    "typescript": "^7.0.2"
+  }
+}

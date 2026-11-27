@@ -1,0 +1,9 @@
+{
+  "id": "yuque-database",
+  "name": "语雀数据表",
+  "version": "1.0.1",
+  "minAppVersion": "1.5.0",
+  "description": "仿语雀多维表格：表格 / 看板 / 画册 / 日历 / 表单多视图，字段类型、分组、筛选、排序、行高、记录详情。",
+  "author": "chris",
+  "isDesktopOnly": false
+}

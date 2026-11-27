@@ -1,0 +1,4421 @@
+
+/* ============================================================
+   语雀设计 token（从语雀真实样式包 lakex_table/larkui/deps.css 提取）
+   用作 antd ConfigProvider 的 theme token 覆盖源
+   ============================================================ */
+:root {
+  --yq-popover-bg: #ffffff;
+  --yq-bg: #ffffff;
+  --yq-bg-soft: #fafafa;
+  --yq-bg-chip: #f4f5f5;
+  --yq-bg-hover: #f4f5f5;
+  --yq-border: #eff0f0;
+  --yq-border-2: #e7e9e8;
+  --yq-border-3: #d8dad9;
+  --yq-text: #262626;
+  --yq-text-2: #585a5a;
+  --yq-text-3: #8a8f8d;
+  --yq-green: #29ad76;
+  --yq-green-weak: #ecfaf4;
+  --yq-green-border: #c7f0df;
+  --yq-danger: #d83931;
+  --yq-edit-ring: #2f8ef4;      /* 语雀编辑态焦点环/右下自动填充点 */
+  --yq-radius: 6px;
+  --yq-radius-sm: 4px;
+  --yq-popover-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04);
+}
+.theme-dark {
+  --yq-popover-bg: #1f1f1f;
+  --yq-bg: #141414;
+  --yq-bg-soft: #141414;
+  --yq-bg-chip: #1f1f1f;
+  --yq-bg-hover: #1f1f1f;
+  --yq-border: #292929;
+  --yq-border-2: #333333;
+  --yq-border-3: #424242;
+  --yq-text: #e2e2e2;
+  --yq-text-2: #b3b3b3;
+  --yq-text-3: #848484;
+  --yq-green: #0bd07d;
+  --yq-green-weak: #10211a;
+  --yq-green-border: #255641;
+  --yq-danger: #d83931;
+}
+/* ==========================================================================
+   语雀数据表 for Obsidian
+   配色取自语雀桌面端 app.asar 里的设计 token：
+   grey-100 #fafafa/#141414  grey-200 #f4f5f5/#1f1f1f  grey-300 #eff0f0/#292929
+   grey-400 #e7e9e8/#333     grey-500 #d8dad9/#424242  grey-700 #8a8f8d/#848484
+   grey-900 #262626/#e2e2e2  green-50  #ecfaf4/#10211a  green-500 #29ad76/#0bd07d
+   ========================================================================== */
+
+.yq-db,
+.yq-float {
+  --yq-bg: #ffffff;
+  --yq-bg-soft: #fafafa;
+  --yq-bg-chip: #f4f5f5;
+  --yq-bg-hover: #f4f5f5;
+  --yq-border: #eff0f0;
+  --yq-border-2: #e7e9e8;
+  --yq-border-3: #d8dad9;
+  --yq-text: #262626;
+  --yq-text-2: #585a5a;
+  --yq-text-3: #8a8f8d;
+  --yq-green: #29ad76;
+  --yq-green-weak: #ecfaf4;
+  --yq-green-border: #c7f0df;
+  --yq-danger: #d83931;
+  --yq-edit-ring: #2f8ef4;
+  --yq-shadow: 0 6px 16px rgba(31, 35, 41, 0.08), 0 3px 6px -4px rgba(31, 35, 41, 0.12);
+  --yq-radius: 6px;
+  --yq-radius-sm: 4px;
+  --yq-row-h: 36px;   /* 语雀短行 = 36，与 ROW_HEIGHTS.short 一致 */
+  --yq-clamp: 1;
+
+  color: var(--yq-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.theme-dark .yq-db,
+.theme-dark .yq-float {
+  --yq-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --yq-bg: #141414;
+  --yq-bg-soft: #141414;
+  --yq-bg-chip: #1f1f1f;
+  --yq-bg-hover: #1f1f1f;
+  --yq-border: #292929;
+  --yq-border-2: #333333;
+  --yq-border-3: #424242;
+  --yq-text: #e2e2e2;
+  --yq-text-2: #b3b3b3;
+  --yq-text-3: #848484;
+  --yq-green: #0bd07d;
+  --yq-green-weak: #10211a;
+  --yq-green-border: #255641;
+}
+.yq-db {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--yq-bg);
+}
+.yq-root-host {
+  height: 100%;
+  min-height: 0;
+}
+.workspace-leaf-content[data-type="yuque-database-view"] .view-content {
+  padding: 0 !important;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* 文件视图：绝对定位铺满，避免百分比高度在 flex 容器里塌成 0 */
+.yq-file-host {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.yq-file-host > .yq-db {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+.yq-db.is-embedded {
+  height: auto;
+  border: 1px solid var(--yq-border-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.yq-db.is-embedded .yq-content {
+  max-height: 560px;
+}
+/* ---------- reset ---------- */
+.yq-db button,
+.yq-float button {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  height: auto;
+  border-radius: var(--yq-radius-sm);
+  text-align: left;
+  background-image: none;
+}
+:where(.yq-db, .yq-float) input,
+:where(.yq-db, .yq-float) textarea,
+:where(.yq-db, .yq-float) select {
+  font: inherit;
+  color: inherit;
+  background: var(--yq-bg);
+  border: 1px solid var(--yq-border-2);
+  border-radius: var(--yq-radius-sm);
+  box-shadow: none;
+  outline: none;
+  padding: 4px 8px;
+}
+.yq-db input:focus,
+.yq-db textarea:focus,
+.yq-db select:focus,
+.yq-float input:focus,
+.yq-float textarea:focus,
+.yq-float select:focus {
+  border-color: var(--yq-green);
+  box-shadow: 0 0 0 2px rgba(41, 173, 118, 0.14);
+}
+.yq-db ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.yq-db ::-webkit-scrollbar-thumb {
+  background: var(--yq-border-3);
+  border-radius: 6px;
+  border: 2px solid var(--yq-bg);
+}
+.yq-db ::-webkit-scrollbar-thumb:hover {
+  background: var(--yq-text-3);
+}
+.yq-db ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.yq-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  color: inherit;
+}
+.yq-ico svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.6;
+}
+.yq-ico.is-green {
+  color: var(--yq-green);
+}
+/* ---------- 顶部：视图切换 ---------- */
+.yq-viewbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 0;
+  flex: none;
+}
+.yq-view-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--yq-radius);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--yq-text);
+}
+.yq-view-pill:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-pill-dots {
+  display: inline-flex;
+  align-items: center;
+  color: var(--yq-text-3);
+}
+.yq-view-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-newview-btn {
+  width: 28px;
+  height: 28px;
+  color: var(--yq-text-2);
+}
+.yq-viewbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 4px;
+}
+.yq-save-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--yq-text-3);
+  font-size: 12px;
+}
+.yq-badge {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--yq-bg-chip);
+  color: var(--yq-text-3);
+}
+/* ---------- 工具栏：每个按钮都是独立圆角块 ---------- */
+.yq-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  flex: none;
+  border-bottom: 1px solid var(--yq-border);
+  flex-wrap: wrap;
+}
+.yq-tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--yq-radius);
+  background: var(--yq-bg-chip);
+  color: var(--yq-text-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.yq-tb-btn:hover {
+  background: var(--yq-border);
+  color: var(--yq-text);
+}
+.yq-tb-btn.is-active {
+  background: var(--yq-green-weak);
+  color: var(--yq-green);
+}
+.yq-tb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.yq-tb-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 2px;
+  border-radius: 9px;
+  background: var(--yq-green);
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.yq-tb-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--yq-border-2);
+  margin: 0 4px;
+}
+.yq-toolbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.yq-count {
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+.yq-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--yq-green);
+  border-radius: var(--yq-radius);
+  color: var(--yq-text-3);
+  width: 210px;
+  background: var(--yq-bg);
+}
+.yq-search input {
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  height: 26px;
+  flex: 1;
+  min-width: 0;
+}
+.yq-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--yq-radius-sm);
+  color: var(--yq-text-3);
+  flex: none;
+}
+.yq-icon-btn:hover {
+  background: var(--yq-border);
+  color: var(--yq-text);
+}
+.yq-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* ---------- 表格 ---------- */
+.yq-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.yq-grid-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.yq-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: max-content;
+  min-width: 100%;
+}
+/* 展开预览：宽度按内容撑开（可覆盖右侧列），但不超过半屏 */
+.yq-cell-preview {
+  width: max-content;
+  min-width: 100%;
+  max-width: 55vw;
+}
+/* 编辑浮层里的标签允许换行，不被单元格裁掉 */
+.yq-cell-editing .yq-tag-row {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.yq-cell-editing .yq-tag-row > .yq-tag {
+  flex: none;
+}
+.yq-table > thead > tr > th,
+.yq-table > tbody > tr > td {
+  padding: 0;
+  margin: 0;
+  border-right: 1px solid var(--yq-border);
+  /* 横线用 inset 阴影画：不占高度，行高才能精确等于语雀的 36 */
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--yq-border);
+  background: var(--yq-bg);
+  vertical-align: middle;
+}
+.yq-table > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 36px;
+  background: var(--yq-bg);
+  font-weight: 400;
+  color: var(--yq-text-3);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+.yq-th-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  overflow: hidden;
+}
+.yq-th-ico {
+  color: var(--yq-text-3);
+  flex: none;
+}
+.yq-th-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-th.is-num .yq-th-inner {
+  justify-content: flex-end;
+}
+.yq-col-resize {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 4;
+}
+.yq-col-resize:hover {
+  background: var(--yq-green);
+  opacity: 0.35;
+}
+.yq-th-add {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--yq-bg);
+  text-align: center;
+}
+/* 语雀：表尾「添加列」是一整格可点的细加号，hover 才出现浅底 */
+.yq-db .yq-addcol-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--yq-text-3);
+  border-radius: var(--yq-radius-sm);
+  cursor: pointer;
+}
+.yq-db .yq-addcol-btn:hover {
+  background: var(--yq-border);
+  color: var(--yq-text);
+}
+.yq-thin-plus {
+  display: block;
+}
+.yq-table thead .yq-gutter {
+  z-index: 86;
+}
+/* 左侧行号列 */
+.yq-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 70;
+  background: var(--yq-bg) !important;
+  text-align: center;
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+/* 固定列：语雀里除勾选/行号列之外的第一列横向滚动时不动（sticky left = 行号列 80px）。
+   z-index 必须高于编辑态(31)/选中态(20)，这样别处的高亮单元格不会盖住固定列。
+   注意：选择器必须带上 .yq-cell / .yq-th —— `.yq-table td.yq-cell.is-cell-selected{position:relative}`
+   的权重是 (0,3,1)，只写 `td.is-frozen`(0,2,3) 会被压成 relative，left:80px 就变成「整体右移 80px」。 */
+.yq-table > thead > tr > th.yq-th.is-frozen,
+.yq-table > tbody > tr > td.yq-cell.is-frozen {
+  position: sticky;
+  left: 80px;
+  z-index: 60;
+  background: var(--yq-bg);
+}
+.yq-table > thead > tr > th.yq-th.is-frozen {
+  z-index: 84;
+}
+/* 行首 80px：4 + 24(拖拽) + 24(行号/勾选) + 24(展开) + 4，三段命中区等宽
+   （语雀实测：dragger 24 / checkbox 16 居中在 24 命中区内 / expander 24，各带 hover 灰底） */
+.yq-gutter-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  width: 100%;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+.yq-g-slot {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--yq-text-3);
+}
+.yq-g-slot.is-hoverable:hover {
+  background: var(--yq-border);
+}
+/* 未勾选：只显示行号（行号就占勾选框那一格）；hover 才出现 拖拽 + 勾选 + 展开
+   已勾选：一直只显示勾选框，不再显示拖拽/展开（对齐语雀） */
+.yq-g-slot.yq-g-grip,
+.yq-g-slot.yq-g-expand {
+  visibility: hidden;
+}
+.yq-g-cb {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.yq-g-mid {
+  position: relative;
+}
+.yq-row:hover .yq-g-slot.yq-g-grip,
+.yq-row:hover .yq-g-slot.yq-g-expand {
+  visibility: visible;
+}
+.yq-row:hover .yq-row-no {
+  display: none;
+}
+.yq-row:hover .yq-g-cb {
+  display: flex;
+}
+.yq-row.is-selected .yq-g-slot.yq-g-grip,
+.yq-row.is-selected .yq-g-slot.yq-g-expand {
+  visibility: hidden;
+}
+.yq-row.is-selected .yq-row-no {
+  display: none;
+}
+.yq-row.is-selected .yq-g-cb {
+  display: flex;
+}
+.yq-g-grip {
+  cursor: grab;
+}
+.yq-addrow-btn {
+  grid-area: g;
+}
+.yq-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 24px;
+  color: var(--yq-text-3);
+  cursor: grab;
+  border-radius: 3px;
+}
+.yq-grip:hover {
+  background: var(--yq-border);
+}
+.yq-db .yq-checkbox,
+.yq-float .yq-checkbox {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--yq-border-3);
+  cursor: pointer;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--yq-bg);
+  position: relative;
+  display: inline-block;
+}
+.yq-db .yq-checkbox:checked,
+.yq-float .yq-checkbox:checked {
+  background: #00b96b;
+  border-color: #00b96b;
+}
+.yq-db .yq-checkbox:checked,
+.yq-float .yq-checkbox:checked {
+  background-color: #00b96b;
+  border-color: #00b96b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3.6 8.4l2.9 2.9 6-6.2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+.yq-db .yq-checkbox:indeterminate,
+.yq-float .yq-checkbox:indeterminate {
+  background-color: #00b96b;
+  border-color: #00b96b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M4.5 8h7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+.yq-row:hover td {
+  background: var(--yq-bg-soft);
+}
+/* 冻结列是不透明底，会盖掉整行 hover 色 → 用 background-image 叠一层（同样处理选区/列选中的情况） */
+.yq-table tbody tr.yq-row:hover > td.yq-cell.is-frozen:not(.is-range-sel):not(.is-col-sel) {
+  background-image: linear-gradient(var(--yq-bg-soft), var(--yq-bg-soft));
+}
+/* 语雀实测：勾选后的整行是青色 rgba(94,211,217,.1)，不是主题绿 */
+.yq-row.is-selected td {
+  background-color: var(--yq-bg);
+  background-image: linear-gradient(rgba(94, 211, 217, 0.1), rgba(94, 211, 217, 0.1));
+}
+.theme-dark .yq-row.is-selected td {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.16), rgba(94, 211, 217, 0.16));
+}
+.yq-row.is-drop td {
+  border-top: 2px solid var(--yq-green);
+}
+.yq-table td.yq-cell {
+  height: var(--yq-row-h);
+  /* 语雀实测：单元格 padding 7px 8px、行内文本 line-height 22 */
+  padding: 7px 8px;
+  line-height: 22px;
+  overflow: hidden;
+  cursor: default;
+  position: relative;
+}
+.yq-table td.yq-row-tail {
+  padding: 0 4px;
+}
+.yq-rh-medium {
+  --yq-row-h: 60px;
+  --yq-clamp: 2;
+}
+.yq-rh-tall {
+  --yq-row-h: 92px;
+  --yq-clamp: 3;
+}
+/* 数字列：语雀是左对齐 + 垂直居中（低/中/高行高都一样居中） */
+.yq-cell.is-num {
+  text-align: left;
+}
+.yq-table td.yq-cell.is-num {
+  padding: 0 8px;
+}
+.yq-table td.yq-cell.is-num > .yq-num {
+  display: block;
+  height: var(--yq-row-h);
+  line-height: var(--yq-row-h);
+}
+/* 数字编辑态：跟着一起垂直居中 */
+.yq-table td.yq-cell.is-num .yq-cell-editing {
+  display: flex;
+  align-items: center;
+  min-height: var(--yq-row-h);
+  padding: 7px 8px;
+}
+/* 编辑态：不改变单元格高度，浮层盖在下面的行上面（对齐语雀，避免表格抖动） */
+/* 编辑浮层：与展示态同一起点（左 12 / 上 9），不撑高行。
+   注意权重：必须写成 .yq-table td.yq-cell.is-editing 才能压过 td 的 overflow:hidden */
+.yq-table td.yq-cell.is-editing {
+  overflow: visible;
+  z-index: 30;
+}
+.yq-table tr:has(td.yq-cell.is-editing) {
+  position: relative;
+  z-index: 30;
+}
+/* 编辑态容器：定位与展示态同一起点，只有编辑态带蓝环 */
+.yq-cell-editing {
+  position: absolute;
+  inset: 0;
+  min-height: var(--yq-row-h);
+  background: var(--yq-bg);
+  z-index: 31;
+  display: block;
+  padding: 7px 8px;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+/* 语雀编辑态：内嵌 2px 蓝线由 .yq-ring 覆盖层绘制（见文件末尾），文字起点与展示态一致 */
+/* 选中单元格（单击，非编辑）：与语雀一致——2px 内嵌蓝环 + 右下角 7×7 蓝方块 */
+.yq-table td.yq-cell.is-cell-selected {
+  overflow: visible;
+  position: relative;
+  z-index: 20;
+}
+/* 右下角自动填充点：语雀蓝块 + 1px 背景色描边（约 6px 蓝 + 1px 白，别做太大） */
+.yq-cell-editing::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 1.5px;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 2px solid var(--yq-bg);
+  border-radius: 0.5px;
+  background: var(--yq-edit-ring);
+  pointer-events: none;
+}
+.yq-cell-input {
+  width: 100%;
+  height: 22px;
+  line-height: 22px;
+  margin: 0;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 14px;
+  resize: none;
+  border-radius: 0;
+}
+/* 校验失败（邮箱 / 手机号格式不对）：语雀的做法是单元格左上角一个红色三角，
+   不改字色、不画内框、不做跳转 */
+.yq-table td.yq-cell.is-invalid::before,
+.yq-table td.yq-cell:has(.yq-cell-editing.is-invalid)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 10px solid var(--yq-red, #d8203c);
+  border-right: 10px solid transparent;
+  pointer-events: none;
+  z-index: 32;
+}
+textarea.yq-cell-input {
+  padding: 0 !important;
+  margin: 0;
+  line-height: 22px;
+  height: auto;
+  field-sizing: content;   /* 按内容自动撑高，不再截断 */
+  min-height: 22px;
+  max-height: 260px;
+  overflow: auto;
+  background: transparent !important;
+  resize: none;
+}
+.yq-cell-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.yq-cell-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: var(--yq-clamp, 1);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-word;
+}
+.yq-cell-dim {
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+.yq-cell-num {
+  font-variant-numeric: tabular-nums;
+}
+.yq-cell-empty {
+  display: block;
+  height: 1em;
+}
+.yq-row-tail {
+  text-align: center;
+}
+.yq-row-tail .yq-icon-btn {
+  opacity: 0;
+}
+.yq-row:hover .yq-row-tail .yq-icon-btn {
+  opacity: 1;
+}
+/* 组内「+」圆形按钮 */
+.yq-addrow td {
+  height: 40px;
+  border-right: 0;
+  background: var(--yq-bg);
+}
+.yq-addrow td.yq-gutter {
+  border-right: 1px solid var(--yq-border);
+}
+.yq-addrow-line {
+  display: block;
+  height: 40px;
+}
+.yq-addrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% !important;
+  border: 1px solid var(--yq-border-3) !important;
+  color: var(--yq-text-3);
+  background: var(--yq-bg);
+}
+.yq-addrow-btn:hover {
+  border-color: var(--yq-green) !important;
+  color: var(--yq-green);
+}
+.yq-grid-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--yq-border);
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+/* 分组行 */
+.yq-group-row td {
+  background: var(--yq-bg-soft);
+  border-right: 0;
+  height: 36px;
+}
+.yq-group-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  color: var(--yq-text-2);
+  font-size: 14px;
+}
+.yq-group-caret {
+  display: inline-flex;
+  cursor: pointer;
+  color: var(--yq-text-3);
+  transition: transform 0.12s ease;
+}
+.yq-group-caret.is-collapsed {
+  transform: rotate(-90deg);
+}
+.yq-group-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.yq-group-name {
+  font-weight: 500;
+}
+.yq-group-count {
+  color: var(--yq-text-3);
+  font-size: 13px;
+  margin-left: auto;
+  margin-right: 32%;
+}
+/* 批量操作条 */
+.yq-bulkbar {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 14px;
+  background: var(--yq-bg);
+  border: 1px solid var(--yq-border-2);
+  border-radius: 8px;
+  border: 1px solid var(--yq-border-2);
+  box-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04);
+  z-index: 30;
+  font-size: 13px;
+  color: var(--yq-text-2);
+  white-space: nowrap;
+}
+/* ---------- 标签 / 用户 / 星级 / 进度 ---------- */
+/* 展示态标签：同语雀 chip 尺寸（h22 / fs14 / lh22 / padding 0 6 / radius 4） */
+.yq-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  flex: none;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--yq-radius-sm);
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.yq-tag.is-small {
+  height: 22px;
+  padding: 0 6px;
+  font-size: 14px;
+  line-height: 22px;
+}
+.yq-tag-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex: none;
+}
+.yq-tag-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+  align-items: center;
+}
+.yq-tag-row > .yq-tag {
+  flex: none;
+}
+.yq-tag-more {
+  background: var(--yq-bg-chip);
+  color: var(--yq-text-2);
+  flex: none;
+}
+.yq-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.yq-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--yq-green-weak);
+  color: var(--yq-green);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.yq-link {
+  color: var(--yq-green);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.yq-link:hover {
+  text-decoration: underline;
+}
+.yq-thumbs {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.yq-thumbs img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: var(--yq-radius-sm);
+  border: 1px solid var(--yq-border);
+  cursor: zoom-in;
+}
+.yq-thumb-more {
+  font-size: 12px;
+  color: var(--yq-text-3);
+}
+/* 图片大图预览（整列图片预览：点缩略图开灯箱） */
+.yq-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.72);
+}
+.yq-lightbox .yq-lb-img {
+  max-width: calc(100vw - 200px);
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  cursor: default;
+}
+.yq-lightbox .yq-lb-count {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 13px;
+  line-height: 20px;
+  opacity: 0.85;
+}
+.yq-db .yq-lightbox .yq-lb-nav,
+.yq-float .yq-lightbox .yq-lb-nav,
+.yq-lightbox .yq-lb-nav,
+.yq-lightbox .yq-lb-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+}
+.yq-lightbox .yq-lb-nav:hover,
+.yq-lightbox .yq-lb-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.yq-lightbox .yq-lb-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 18px;
+}
+/* 字段输入的校验态（邮箱 / 手机号） */
+.yq-fi-wrap {
+  display: block;
+  width: 100%;
+}
+.yq-fi-wrap .yq-fi-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--yq-red, #d8203c);
+}
+.yq-files {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  overflow: hidden;
+}
+.yq-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--yq-text-2);
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 140px;
+}
+.yq-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--yq-border-2);
+  overflow: hidden;
+  min-width: 40px;
+}
+.yq-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--yq-green);
+  border-radius: 3px;
+}
+.yq-progress-label {
+  font-size: 12px;
+  color: var(--yq-text-3);
+  width: 34px;
+  text-align: right;
+  flex: none;
+}
+.yq-stars {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.yq-star {
+  color: var(--yq-border-3);
+  display: inline-flex;
+}
+.yq-star.is-on {
+  color: #f5a623;
+}
+.yq-stars.is-editable .yq-star {
+  cursor: pointer;
+}
+.yq-stars.is-editable .yq-star:hover {
+  transform: scale(1.12);
+}
+/* ---------- 浮层 ---------- */
+/* 浮层卡片：完全照语雀的 antd dropdown 规则
+   .ant-dropdown-menu{border-radius:8px;box-shadow:0 8px 16px 4px rgba(0,0,0,.04);
+   border:1px solid var(--yq-border-primary)} */
+.yq-float {
+  position: fixed;
+  z-index: 9999;
+  background: var(--yq-popover-bg, var(--yq-bg));
+  border-radius: 8px;
+  border: 1px solid var(--yq-border-2);
+  box-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04);
+  max-height: 80vh;
+  overflow: auto;
+  animation: yq-pop 0.12s ease-out;
+}
+@keyframes yq-pop {
+  from {
+    transform: translateY(-4px) scale(0.995);
+  }
+  to {
+    transform: none;
+  }
+}
+/* 子元素自带上皮的浮层（选项浮层）：外层去掉边框/背景/阴影/动画，
+   否则 1px 边框会把浮层从单元格左边缘推开 1px、宽度也少 2px */
+.yq-float.is-plain {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  animation: none;
+}
+.yq-menu {
+  padding: 8px;
+  min-width: 76px;
+  background: var(--yq-popover-bg, var(--yq-bg));
+}
+.yq-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: var(--yq-radius-sm);
+  color: var(--yq-text);
+  font-size: 14px;
+}
+.yq-menu-icon {
+  display: inline-flex;
+  color: var(--yq-text-3);
+  flex: none;
+}
+.yq-menu-item:hover .yq-menu-icon {
+  color: var(--yq-text-2);
+}
+.yq-menu-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-menu-item.is-danger {
+  color: var(--yq-danger);
+}
+.yq-menu-item.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.yq-menu-icon {
+  width: 18px;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--yq-text-3);
+  flex: none;
+}
+.yq-menu-item.is-danger .yq-menu-icon {
+  color: var(--yq-danger);
+}
+.yq-menu-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-menu-hint {
+  color: var(--yq-text-3);
+  font-size: 12px;
+}
+.yq-menu-divider {
+  height: 1px;
+  background: var(--yq-border);
+  margin: 4px 6px;
+}
+.yq-menu-title {
+  padding: 6px 10px 2px;
+  color: var(--yq-text-3);
+  font-size: 12px;
+}
+/* 选项下拉 */
+.yq-opt-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--yq-border);
+  color: var(--yq-text-3);
+  position: sticky;
+  top: 0;
+  background: var(--yq-bg);
+  z-index: 1;
+}
+.yq-opt-search input {
+  flex: 1;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: 22px;
+  min-width: 0;
+}
+.yq-opt-list {
+  padding: 6px;
+  max-height: 260px;
+  overflow: auto;
+}
+.yq-opt-list.is-tall {
+  max-height: 320px;
+}
+.yq-opt-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: var(--yq-radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+}
+.yq-opt-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-opt-item.is-sel {
+  background: var(--yq-bg-hover);
+}
+.yq-opt-item .yq-tag {
+  flex: none;
+}
+.yq-opt-item > .yq-ico:last-child {
+  margin-left: auto;
+  color: var(--yq-text-3);
+}
+.yq-opt-item.is-create {
+  color: var(--yq-green);
+}
+.yq-opt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.yq-opt-dot.is-big {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.yq-opt-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-opt-empty {
+  padding: 14px 10px;
+  color: var(--yq-text-3);
+  font-size: 13px;
+  text-align: center;
+}
+.yq-opt-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--yq-border);
+}
+.yq-file-cur {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+.yq-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--yq-bg-chip);
+  border-radius: var(--yq-radius-sm);
+  padding: 2px 8px;
+  font-size: 12px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-file-x {
+  display: inline-flex;
+  cursor: pointer;
+  color: var(--yq-text-3);
+}
+/* 通用面板 */
+.yq-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+}
+.yq-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--yq-border);
+  font-weight: 500;
+  font-size: 14px;
+  flex: none;
+}
+.yq-panel-sub {
+  margin-left: auto;
+  color: var(--yq-text-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+.yq-panel-body {
+  padding: 12px 14px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+.yq-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--yq-border);
+  flex: none;
+}
+.yq-panel-foot > .yq-btn:only-child {
+  margin-left: auto;
+}
+.yq-panel-tip {
+  color: var(--yq-text-3);
+  font-size: 13px;
+  padding: 4px 0 10px;
+}
+.yq-conj {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--yq-text-2);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.yq-cond {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.yq-cond-index {
+  width: 14px;
+  color: var(--yq-text-3);
+  font-size: 12px;
+  text-align: center;
+  flex: none;
+}
+.yq-cond-blank {
+  width: 100px;
+}
+.yq-select {
+  height: 30px;
+  padding: 0 24px 0 8px;
+  border-radius: var(--yq-radius-sm);
+  font-size: 13px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8f8d' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+}
+.yq-select.is-block {
+  width: 100%;
+}
+.yq-input {
+  height: 30px;
+  font-size: 13px;
+}
+.yq-input.is-block {
+  width: 100%;
+  display: block;
+}
+.yq-input.is-code {
+  height: auto;
+  font-family: var(--font-monospace), monospace;
+  font-size: 13px;
+}
+.yq-add-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 6px;
+  color: var(--yq-green);
+  font-size: 13px;
+  border-radius: var(--yq-radius-sm);
+}
+.yq-add-line:hover {
+  background: var(--yq-green-weak);
+}
+.yq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: var(--yq-radius-sm);
+  font-size: 13px;
+  color: var(--yq-text);
+  border: 1px solid var(--yq-border-2);
+  background: var(--yq-bg);
+}
+.yq-btn:hover {
+  border-color: var(--yq-green);
+  color: var(--yq-green);
+}
+.yq-btn.is-block {
+  width: 100%;
+  height: 40px;
+  font-size: 15px;
+  margin-top: 8px;
+}
+.yq-btn-ghost {
+  border: 0;
+  background: transparent;
+  color: var(--yq-text-2);
+}
+.yq-btn-ghost:hover {
+  background: var(--yq-bg-hover);
+  color: var(--yq-text);
+  border: 0;
+}
+.yq-btn-primary {
+  background: var(--yq-green);
+  border-color: var(--yq-green);
+  color: #fff;
+}
+.yq-btn-primary:hover {
+  background: #219668;
+  border-color: #219668;
+  color: #fff;
+}
+.yq-btn-text {
+  border: 0;
+  background: transparent;
+  color: var(--yq-text-2);
+}
+.yq-btn-text:hover {
+  background: var(--yq-bg-hover);
+  color: var(--yq-text);
+  border: 0;
+}
+.yq-btn-text.is-danger {
+  color: var(--yq-danger);
+}
+.yq-btn-text.is-danger:hover {
+  background: rgba(216, 57, 49, 0.08);
+  color: var(--yq-danger);
+}
+.yq-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.yq-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--yq-text-3);
+  font-size: 12px;
+  margin: 14px 0 6px;
+}
+.yq-label:first-child {
+  margin-top: 0;
+}
+.yq-label-sub {
+  margin-left: auto;
+  color: var(--yq-text-3);
+}
+/* 字段配置面板 */
+.yq-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  border-radius: var(--yq-radius-sm);
+  padding: 0 4px;
+}
+.yq-field-row:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-field-ico {
+  color: var(--yq-text-3);
+  display: inline-flex;
+  flex: none;
+}
+.yq-field-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  font-size: 14px;
+}
+.yq-field-type {
+  color: var(--yq-text-3);
+  font-size: 12px;
+  flex: none;
+}
+/* 分组字段列表 */
+.yq-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.yq-group-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--yq-radius-sm);
+  cursor: pointer;
+  color: var(--yq-text-2);
+  font-size: 14px;
+}
+.yq-group-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-group-item.is-active {
+  background: var(--yq-green-weak);
+  color: var(--yq-green);
+}
+.yq-group-item .yq-ico:last-child {
+  margin-left: auto;
+}
+/* 类型选择器 */
+.yq-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 6px;
+  max-height: 320px;
+  overflow: auto;
+}
+.yq-type-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--yq-radius-sm);
+  font-size: 13px;
+  color: var(--yq-text);
+}
+.yq-type-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-type-item .yq-ico {
+  color: var(--yq-text-3);
+}
+/* 字段编辑 */
+.yq-fe-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--yq-border);
+  font-weight: 500;
+}
+.yq-fe-body {
+  padding: 14px;
+}
+.yq-fe-tip {
+  color: var(--yq-text-3);
+  font-size: 12px;
+  margin-top: 12px;
+  min-height: 1px;
+}
+.yq-opt-edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.yq-opt-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.yq-opt-edit .yq-input {
+  flex: 1;
+  min-width: 0;
+}
+/* 语雀取色面板实测：popover padding 8 / 5 列 × 4 行 / 每格命中区 24×24 / 上色块 18×18 radius 2 / 对勾 12×12 */
+.yq-color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 24px);
+  gap: 0;
+  padding: 8px;
+  justify-content: start;
+  box-sizing: border-box;
+}
+.yq-db .yq-color-cell,
+.yq-float .yq-color-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  outline: none;
+}
+.yq-color-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+.yq-color-check {
+  display: block;
+  flex: none;
+}
+.yq-color-cell:hover .yq-color-swatch {
+  box-shadow: 0 0 0 2px var(--yq-border-2);
+}
+/* 视图菜单 */
+.yq-vm-list {
+  padding: 6px;
+}
+.yq-vm-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--yq-radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+}
+.yq-vm-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-vm-item.is-active {
+  background: var(--yq-green-weak);
+  color: var(--yq-green);
+}
+.yq-vm-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-newview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px 6px 8px;
+}
+.yq-newview-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--yq-radius-sm);
+  font-size: 13px;
+  color: var(--yq-text);
+}
+.yq-newview-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-newview-item .yq-ico {
+  color: var(--yq-text-2);
+}
+/* 视图设置 */
+.yq-check-list {
+  max-height: 180px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.yq-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  font-size: 13px;
+  color: var(--yq-text-2);
+}
+.yq-seg {
+  display: inline-flex;
+  background: var(--yq-bg-chip);
+  border-radius: var(--yq-radius);
+  padding: 2px;
+  gap: 2px;
+}
+.yq-seg-btn {
+  height: 26px;
+  padding: 0 16px;
+  border-radius: var(--yq-radius-sm);
+  font-size: 13px;
+  color: var(--yq-text-2);
+}
+.yq-seg-btn.is-on {
+  background: var(--yq-bg);
+  color: var(--yq-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+/* ---------- 看板 ---------- */
+.yq-kanban {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  overflow-x: auto;
+  align-items: flex-start;
+  flex: 1;
+  min-height: 0;
+  background: var(--yq-bg-soft);
+}
+.yq-kb-col {
+  width: 280px;
+  flex: none;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  min-height: 80px;
+}
+.yq-kb-col.is-dropping {
+  outline: 1px dashed var(--yq-green);
+}
+.yq-kb-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 10px 10px;
+  font-size: 14px;
+  color: var(--yq-text-2);
+}
+.yq-kb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.yq-kb-name {
+  font-weight: 500;
+}
+.yq-kb-count {
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+.yq-kb-head .yq-icon-btn {
+  margin-left: auto;
+  opacity: 0;
+}
+.yq-kb-col:hover .yq-kb-head .yq-icon-btn {
+  opacity: 1;
+}
+.yq-kb-body {
+  padding: 0 2px 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 40px;
+}
+.yq-kb-card {
+  background: var(--yq-bg);
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid var(--yq-border);
+  cursor: pointer;
+}
+.yq-kb-card:hover {
+  border-color: var(--yq-border-2);
+}
+.yq-kb-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--yq-text);
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+.yq-kb-row {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 4px;
+  align-items: center;
+}
+.yq-kb-label {
+  color: var(--yq-text-3);
+  flex: none;
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-kb-val {
+  flex: 1;
+  min-width: 0;
+  color: var(--yq-text-2);
+}
+.yq-kb-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  color: var(--yq-text-3);
+  border-radius: var(--yq-radius-sm);
+  font-size: 13px;
+}
+.yq-kb-add:hover {
+  background: var(--yq-bg);
+  color: var(--yq-text);
+}
+/* ---------- 画册 ---------- */
+.yq-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  padding: 16px;
+  overflow: auto;
+  align-content: start;
+  flex: 1;
+  min-height: 0;
+}
+.yq-card {
+  border: 1px solid var(--yq-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--yq-bg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.yq-card:hover {
+  border-color: var(--yq-border-2);
+  box-shadow: 0 4px 14px rgba(31, 35, 41, 0.08);
+}
+.yq-card-cover {
+  height: 124px;
+  background: var(--yq-bg-soft);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.yq-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.yq-card-cover.is-contain img {
+  object-fit: contain;
+}
+.yq-card-cover-ph {
+  color: var(--yq-text-3);
+  opacity: 0.5;
+}
+.yq-card-body {
+  padding: 12px;
+}
+.yq-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-card-row {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 4px;
+  align-items: center;
+}
+.yq-card-label {
+  color: var(--yq-text-3);
+  flex: none;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-card-val {
+  flex: 1;
+  min-width: 0;
+  color: var(--yq-text-2);
+}
+.yq-card.is-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yq-text-3);
+  border-style: dashed;
+  min-height: 180px;
+}
+.yq-card.is-add:hover {
+  color: var(--yq-green);
+  border-color: var(--yq-green);
+}
+/* ---------- 日历 ---------- */
+.yq-cal {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px 16px;
+}
+.yq-cal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  flex: none;
+}
+.yq-cal-title {
+  font-size: 15px;
+  font-weight: 500;
+  min-width: 100px;
+  text-align: center;
+}
+.yq-cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--yq-border);
+  flex: none;
+}
+.yq-cal-wd {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--yq-text-3);
+}
+.yq-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.yq-cal-cell {
+  border-right: 1px solid var(--yq-border);
+  border-bottom: 1px solid var(--yq-border);
+  min-height: 108px;
+  padding: 6px 8px;
+  overflow: hidden;
+}
+.yq-cal-cell.is-mute {
+  background: var(--yq-bg-soft);
+}
+.yq-cal-cell.is-today {
+  background: var(--yq-green-weak);
+}
+.yq-cal-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--yq-text-2);
+  min-height: 24px;
+}
+.yq-cal-date .is-today-num {
+  background: var(--yq-green);
+  color: #fff;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.yq-cal-add {
+  opacity: 0;
+}
+.yq-cal-cell:hover .yq-cal-add {
+  opacity: 1;
+}
+.yq-cal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+}
+.yq-cal-chip {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.yq-cal-more {
+  font-size: 12px;
+  color: var(--yq-text-3);
+  padding-left: 4px;
+}
+/* ---------- 表单 ---------- */
+.yq-form-wrap {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--yq-bg-soft);
+}
+.yq-form-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--yq-bg);
+  border-radius: 10px;
+  padding: 28px 28px 24px;
+  border: 1px solid var(--yq-border);
+}
+.yq-form-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--yq-text);
+}
+.yq-form-desc {
+  color: var(--yq-text-2);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+.yq-form-item {
+  margin-bottom: 18px;
+}
+.yq-form-label {
+  display: block;
+  font-size: 14px;
+  color: var(--yq-text);
+  margin-bottom: 8px;
+}
+.yq-form-req {
+  color: var(--yq-danger);
+  margin-left: 3px;
+}
+.yq-form-item .yq-input {
+  width: 100%;
+  height: 36px;
+}
+.yq-form-item textarea.yq-input {
+  height: auto;
+}
+.yq-form-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.yq-form-opt {
+  cursor: pointer;
+  border-radius: var(--yq-radius-sm);
+  padding: 1px;
+}
+.yq-form-opt.is-on {
+  box-shadow: 0 0 0 2px var(--yq-green);
+}
+.yq-form-side {
+  width: 200px;
+  flex: none;
+  background: var(--yq-bg);
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid var(--yq-border);
+}
+.yq-form-side-title {
+  font-size: 12px;
+  color: var(--yq-text-3);
+  margin-bottom: 8px;
+}
+.yq-form-side-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  font-size: 13px;
+  color: var(--yq-text-2);
+  cursor: pointer;
+  border-radius: var(--yq-radius-sm);
+  padding: 0 6px;
+}
+.yq-form-side-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-form-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--yq-border-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.yq-form-check.is-on {
+  background: var(--yq-green);
+  border-color: var(--yq-green);
+  color: #fff;
+}
+/* ---------- 记录详情（对齐语雀右侧展开面板） ---------- */
+.yq-detail {
+  position: absolute;
+  top: 0;
+  /* 环内缩 1px：语雀那颗 selected-container 本身就是 inset 1px 的，线宽仍是 2px */
+  right: 1px;
+  bottom: 1px;
+  width: 480px;
+  max-width: 92%;
+  background: var(--yq-bg);
+  border-left: 1px solid var(--yq-border-2);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+.yq-detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 20px 8px 24px;
+  flex: none;
+}
+.yq-detail-title {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--yq-text);
+  min-width: 0;
+  cursor: text;
+  word-break: break-word;
+}
+.yq-detail-actions {
+  display: flex;
+  gap: 4px;
+  flex: none;
+  padding-top: 2px;
+}
+.yq-detail-body {
+  padding: 8px 24px 32px;
+  overflow: auto;
+  flex: 1;
+}
+.yq-detail-row {
+  display: flex;
+  gap: 12px;
+  padding: 7px 0;
+  min-height: 36px;
+  align-items: flex-start;
+}
+.yq-detail-label {
+  width: 118px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--yq-text-3);
+  font-size: 14px;
+  padding-top: 4px;
+}
+.yq-detail-val {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 8px;
+  margin: -3px -8px;
+  border-radius: var(--yq-radius-sm);
+  min-height: 26px;
+  font-size: 14px;
+  color: var(--yq-text);
+  cursor: text;
+  display: flex;
+  align-items: center;
+}
+.yq-detail-val:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-detail-val.is-editing {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--yq-green);
+  padding: 0 8px;
+  margin: 0 -8px;
+}
+.yq-detail-val.is-editing .yq-cell-editing {
+  padding: 0;
+}
+.yq-detail-ph {
+  color: var(--yq-text-3);
+  opacity: 0.6;
+}
+.yq-detail-addfield {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  color: var(--yq-text-3);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--yq-radius-sm);
+  padding: 0 4px;
+  margin-top: 10px;
+}
+.yq-detail-addfield:hover {
+  background: var(--yq-bg-hover);
+  color: var(--yq-text-2);
+}
+.yq-detail-bodytext {
+  margin-top: 24px;
+  min-height: 120px;
+  color: var(--yq-text-3);
+  font-size: 14px;
+  cursor: text;
+  padding: 8px;
+  border-radius: var(--yq-radius-sm);
+}
+.yq-detail-bodytext:hover {
+  background: var(--yq-bg-hover);
+}
+/* ---------- 空态 / 错误 ---------- */
+.yq-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--yq-text-3);
+  font-size: 13px;
+  padding: 40px 20px;
+  width: 100%;
+}
+.yq-empty-title {
+  font-size: 14px;
+  color: var(--yq-text-2);
+}
+.yq-error {
+  padding: 16px;
+  color: var(--yq-danger);
+  font-size: 14px;
+}
+.yq-embedded .yq-viewbar {
+  padding-top: 8px;
+}
+/* ---------- 日期选择器（对齐语雀日历面板） ---------- */
+.yq-date-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--yq-radius-sm);
+  color: var(--yq-text-3);
+}
+.yq-date-btn:hover {
+  background: var(--yq-border);
+  color: var(--yq-text);
+}
+.yq-datepop {
+  padding: 10px 12px 8px;
+}
+.yq-dp-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0 10px;
+}
+.yq-dp-nav {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--yq-radius-sm);
+  color: var(--yq-text-3);
+}
+.yq-dp-nav:hover {
+  background: var(--yq-bg-hover);
+  color: var(--yq-text);
+}
+.yq-dp-title {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--yq-text);
+}
+.yq-dp-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--yq-border);
+}
+.yq-dp-week span {
+  text-align: center;
+  font-size: 13px;
+  color: var(--yq-text-3);
+  padding-bottom: 6px;
+}
+.yq-dp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding-top: 4px;
+}
+.yq-dp-day {
+  height: 34px;
+  width: 34px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--yq-text);
+  border-radius: 50%;
+}
+.yq-dp-day:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-dp-day.is-mute {
+  color: var(--yq-text-3);
+  opacity: 0.5;
+}
+.yq-dp-day.is-sel {
+  background: var(--yq-green);
+  color: #fff;
+  font-weight: 500;
+}
+.yq-dp-day.is-sel:hover {
+  background: var(--yq-green);
+}
+.yq-dp-day.is-today:not(.is-sel) {
+  color: var(--yq-green);
+  font-weight: 600;
+}
+.yq-dp-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px 2px;
+  font-size: 13px;
+  color: var(--yq-text-3);
+}
+.yq-dp-time input {
+  width: 80px;
+  height: 28px;
+}
+.yq-dp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  margin-top: 6px;
+  border-top: 1px solid var(--yq-border);
+}
+.yq-dp-today {
+  color: #3370ff;
+  font-size: 13px;
+  padding: 2px 4px;
+  border-radius: var(--yq-radius-sm);
+}
+.yq-dp-today:hover {
+  background: rgba(51, 112, 255, 0.08);
+}
+.yq-dp-clear {
+  color: var(--yq-text-3);
+  font-size: 13px;
+  padding: 2px 4px;
+}
+.yq-dp-clear:hover {
+  background: var(--yq-bg-hover);
+  color: var(--yq-text-2);
+}
+/* ---------- 列类型选择器（基础 / 高级 两栏） ---------- */
+.yq-type-group {
+  padding: 10px 14px 2px;
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+.yq-type-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 4px 8px 6px;
+}
+.yq-type-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--yq-radius);
+  font-size: 14px;
+  color: var(--yq-text);
+}
+.yq-type-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-type-item.is-current {
+  background: var(--yq-bg-hover);
+  font-weight: 500;
+}
+.yq-type-item .yq-ico {
+  color: var(--yq-text-2);
+}
+.yq-type-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yq-type-check {
+  color: var(--yq-text-3);
+}
+/* ---------- 列配置面板 ---------- */
+.yq-fe-body {
+  padding: 16px;
+}
+.yq-fe-body .yq-label:first-child {
+  margin-top: 0;
+}
+.yq-type-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--yq-border-2);
+  border-radius: var(--yq-radius-sm);
+  background: var(--yq-bg-chip);
+  font-size: 13px;
+  color: var(--yq-text);
+}
+.yq-type-row:hover {
+  background: var(--yq-border);
+}
+.yq-type-row .yq-ico:first-child {
+  color: var(--yq-text-2);
+}
+.yq-type-arrow {
+  margin-left: auto;
+  color: var(--yq-text-3);
+}
+.yq-fe-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--yq-border);
+}
+.yq-fe-foot .yq-btn {
+  min-width: 76px;
+  height: 32px;
+  justify-content: center;
+}
+/* ---------- 分组面板 ---------- */
+.yq-panel-group .yq-panel-body {
+  padding: 12px;
+}
+.yq-panel-group .yq-select {
+  height: 34px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.yq-group-fieldlist {
+  max-height: 268px;
+  overflow: auto;
+  border-top: 1px solid var(--yq-border);
+  padding-top: 6px;
+}
+.yq-group-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: var(--yq-radius-sm);
+  font-size: 14px;
+  color: var(--yq-text);
+  cursor: pointer;
+}
+.yq-group-field .yq-ico {
+  color: var(--yq-text-3);
+}
+.yq-group-field:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-group-field.is-active {
+  background: var(--yq-bg-chip);
+  border: 1px solid var(--yq-border-2);
+}
+/* ---------- 覆盖 Obsidian 默认 button 样式的收尾声明（权重 0,2,0） ---------- */
+.yq-db .yq-btn,
+.yq-float .yq-btn {
+  border: 1px solid var(--yq-border-2);
+  background: var(--yq-bg);
+  color: var(--yq-text);
+}
+.yq-db .yq-btn-primary,
+.yq-float .yq-btn-primary {
+  background: var(--yq-green);
+  border-color: var(--yq-green);
+  color: #fff;
+}
+.yq-db .yq-btn-primary:hover,
+.yq-float .yq-btn-primary:hover {
+  background: #219668;
+  border-color: #219668;
+}
+.yq-db .yq-btn-text,
+.yq-float .yq-btn-text {
+  border: 0;
+  background: transparent;
+}
+.yq-db .yq-tb-btn,
+.yq-float .yq-tb-btn {
+  background: var(--yq-bg-chip);
+}
+.yq-db .yq-tb-btn:hover,
+.yq-float .yq-tb-btn:hover {
+  background: var(--yq-border);
+}
+.yq-db .yq-tb-btn.is-active,
+.yq-float .yq-tb-btn.is-active {
+  background: var(--yq-green-weak);
+  color: var(--yq-green);
+}
+.yq-db .yq-view-pill:hover,
+.yq-float .yq-view-pill:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-db .yq-addrow-btn {
+  background: var(--yq-bg);
+  border: 1px solid var(--yq-border-3);
+}
+.yq-db .yq-addrow-btn:hover {
+  border-color: var(--yq-green);
+  color: var(--yq-green);
+}
+.yq-float .yq-type-row {
+  background: var(--yq-bg-chip);
+  border: 1px solid var(--yq-border-2);
+}
+.yq-float .yq-type-row:hover {
+  background: var(--yq-border);
+}
+.yq-float .yq-seg-btn.is-on {
+  background: var(--yq-bg);
+  color: var(--yq-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+/* 日历：只有选中/今天才有底色，其它日期干干净净 */
+.yq-float .yq-dp-day {
+  background: transparent;
+  border: 0;
+  height: 32px;
+  width: 32px;
+  font-size: 13px;
+}
+.yq-float .yq-dp-day:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-float .yq-dp-day.is-sel {
+  background: var(--yq-green);
+  color: #fff;
+  font-weight: 500;
+}
+.yq-float .yq-dp-day.is-sel:hover {
+  background: var(--yq-green);
+}
+.yq-float .yq-dp-nav {
+  background: transparent;
+  border: 0;
+}
+.yq-float .yq-dp-nav:hover {
+  background: var(--yq-bg-hover);
+}
+/* 菜单项：默认无底色无边框，只有 hover 才有浅底 */
+.yq-float .yq-menu-item,
+.yq-float .yq-vm-item,
+.yq-float .yq-type-item,
+.yq-float .yq-opt-item,
+.yq-float .yq-newview-item,
+.yq-float .yq-group-field,
+.yq-float .yq-group-item {
+  background: transparent;
+  border: 0;
+}
+.yq-float .yq-menu-item:hover,
+.yq-float .yq-vm-item:hover,
+.yq-float .yq-type-item:hover,
+.yq-float .yq-opt-item:hover,
+.yq-float .yq-newview-item:hover,
+.yq-float .yq-group-field:hover,
+.yq-float .yq-group-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-float .yq-type-item.is-current {
+  background: var(--yq-bg-chip);
+}
+/* ---------- 新建视图菜单（+） ---------- */
+.yq-newview-menu {
+  padding: 6px;
+}
+.yq-nv-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--yq-radius);
+  text-align: left;
+}
+.yq-nv-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-nv-ico {
+  display: inline-flex;
+  padding-top: 1px;
+  flex: none;
+}
+.yq-nv-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.yq-nv-name {
+  font-size: 15px;
+  color: var(--yq-text);
+  line-height: 22px;
+}
+.yq-nv-desc {
+  font-size: 12.5px;
+  color: var(--yq-text-3);
+  line-height: 18px;
+}
+/* 日历选中日：确保是正圆 */
+.yq-float .yq-dp-day {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+}
+.yq-float .yq-dp-day.is-sel {
+  border-radius: 50%;
+}
+/* 视图菜单项稍松散一点 */
+.yq-float .yq-vm-item {
+  height: 38px;
+}
+/* 单击展开的预览态：同样浮层，但不折叠、不编辑（再点一次 / 双击才进入编辑） */
+.yq-cell-preview {
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+.yq-cell-preview .yq-cell-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: visible;
+  text-overflow: clip;
+}
+.yq-cell-preview .yq-cell-clamp,
+.yq-cell-preview .yq-cell-text {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: horizontal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  max-width: 100%;
+}
+.yq-cell-preview {
+  box-shadow: inset 0 0 0 2px var(--yq-edit-ring), 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+/* 标签被截断（语雀：最后一个显示成 Young A...） */
+.yq-tag.is-trunc {
+  /* 最后一个可见 tag：由 flex 压缩，文字出省略号，左右内边距保持一致 */
+  flex: 0 1 auto;
+  min-width: 24px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.yq-tag.is-trunc > * {
+  display: inline;
+}
+.yq-tag-more {
+  flex: none;
+}
+/* 「+N」hover 出深色 tooltip，列出被折叠的标签 */
+.yq-tag-more {
+  position: relative;
+  /* 语雀 +N 用 grey-300（实测 light #eff0f0 / #262626） */
+  background: #eff0f0;
+  color: #262626;
+}
+.theme-dark .yq-tag-more {
+  background: #292929;
+  color: #e2e2e2;
+}
+.yq-tag-more:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 60;
+  background: #262626;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+}
+/* 被折叠的 tag：保留在 DOM 里但不占位（用于测量真实宽度） */
+.yq-tag.is-off {
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+}
+/* ---------- 表格配置（字段列表） ---------- */
+.yq-cfg {
+  padding: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.yq-cfg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 4px 0 2px;
+  border-radius: var(--yq-radius-sm);
+  cursor: default;
+}
+.yq-cfg-row:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-cfg-row.is-over {
+  box-shadow: inset 0 2px 0 var(--yq-green);
+}
+.yq-cfg-grip {
+  display: inline-flex;
+  color: var(--yq-text-3);
+  cursor: grab;
+  opacity: 0.55;
+}
+.yq-cfg-ico {
+  display: inline-flex;
+  color: var(--yq-text-2);
+  flex: none;
+}
+.yq-cfg-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--yq-text);
+  cursor: pointer;
+}
+.yq-cfg-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  margin-top: 2px;
+  color: var(--yq-text-3);
+  font-size: 13px;
+  border-radius: var(--yq-radius-sm);
+  width: 100%;
+}
+.yq-cfg-add:hover {
+  background: var(--yq-bg-hover);
+  color: var(--yq-text-2);
+}
+/* 字段列表：隐藏变灰 + 拖动动效 */
+.yq-cfg-row {
+  transition: background 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+.yq-cfg-row.is-hidden {
+  opacity: 0.42;
+}
+.yq-cfg-row.is-hidden .yq-cfg-name {
+  color: var(--yq-text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--yq-border-3);
+}
+.yq-cfg-row.is-dragging {
+  opacity: 0.55;
+  transform: scale(1.015);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  background: var(--yq-bg);
+}
+.yq-cfg-row.is-over {
+  box-shadow: inset 0 2px 0 var(--yq-green);
+}
+/* ============================================================
+   按钮尺寸兜底（权重 0,2,0）
+   Obsidian 的 `button` 重置权重 0,1,1，会压过单类选择器（0,1,0）里的
+   height / padding / font-size。这里把所有 <button> 组件的尺寸重新声明一次。
+   ============================================================ */
+.yq-db .yq-btn,
+.yq-float .yq-btn {
+  height: 32px;
+  padding: 0 15px;
+  font-size: 14px;
+  line-height: 22px;
+  border-radius: var(--yq-radius-sm);
+}
+.yq-db .yq-tb-btn,
+.yq-float .yq-tb-btn {
+  height: 34px;
+  padding: 0 14px;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 22px;
+}
+.yq-db .yq-icon-btn,
+.yq-float .yq-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--yq-radius-sm);
+}
+.yq-float .yq-menu-item {
+  height: 32px;
+  padding: 0 7px;
+  gap: 5px;
+  font-size: 14px;
+  line-height: 21px;
+}
+/* 选项浮层里的两个 <button>（⋯ 删除 / 新建「xxx」） */
+.yq-db .yq-opt-more,
+.yq-float .yq-opt-more {
+  padding: 0 4px;
+  font-size: 13px;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+}
+.yq-db .yq-opt-create,
+.yq-float .yq-opt-create {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+}
+.yq-float .yq-opt-item {
+  height: 36px;
+  padding: 0 10px;
+  gap: 8px;
+  font-size: 14px;
+}
+.yq-float .yq-type-item {
+  height: 36px;
+  padding: 0 10px;
+  gap: 8px;
+  font-size: 14px;
+}
+.yq-float .yq-group-field {
+  height: 36px;
+  padding: 0 8px;
+  gap: 8px;
+  font-size: 14px;
+}
+.yq-float .yq-newview-item {
+  height: 36px;
+  padding: 0 10px;
+  gap: 8px;
+  font-size: 14px;
+}
+.yq-float .yq-dp-day {
+  height: 32px;
+  width: 32px;
+  font-size: 13px;
+}
+.yq-float .yq-dp-nav {
+  width: 26px;
+  height: 26px;
+}
+.yq-db .yq-view-pill {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.yq-db .yq-addrow-btn {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/* 补齐剩余 <button> 组件的 0,2,0 兜底（scripts/check-css-spec.mjs 会校验） */
+.yq-db .yq-newview-btn,
+.yq-float .yq-newview-btn {
+  width: 28px;
+  height: 28px;
+}
+.yq-db .yq-add-line,
+.yq-float .yq-add-line {
+  height: 32px;
+  padding: 0 8px;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.yq-db .yq-seg-btn,
+.yq-float .yq-seg-btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.yq-db .yq-kb-add,
+.yq-float .yq-kb-add {
+  height: 32px;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 22px;
+}
+.yq-float .yq-dp-today {
+  padding: 2px 4px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.yq-float .yq-dp-clear {
+  padding: 2px 4px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.yq-float .yq-type-row {
+  /* 与同面板里的 .yq-input / .yq-select 统一尺寸（30px / 13px / 内边距 8） */
+  height: 30px;
+  padding: 0 8px;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  width: 100%;
+}
+.yq-float .yq-nv-item {
+  padding: 10px 12px;
+  gap: 12px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 22px;
+}
+/* 表格配置：跟手拖拽 */
+.yq-cfg-row.is-dragging {
+  /* dnd-kit：被拖的行半透明跟随指针，原位置留空 */
+  opacity: 0.45;
+  z-index: 3;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  cursor: grabbing;
+}
+.yq-cfg-row.is-placeholder {
+  /* 被拖起的行：只做半透明 + 虚线，不再铺灰底（原页面也是这样） */
+  opacity: 0.4;
+  background: transparent;
+  box-shadow: none;
+  border-radius: var(--yq-radius-sm);
+}
+.yq-cfg-row {
+  will-change: transform;
+}
+.yq-cfg-ghost {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px 0 6px;
+  margin: -18px 0 0 -4px;
+  border-radius: var(--yq-radius-sm);
+  background: var(--yq-bg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+  color: var(--yq-text);
+  pointer-events: none;
+  opacity: 0.95;
+}
+.yq-cfg-ghost .yq-cfg-name {
+  flex: none;
+}
+.yq-cfg-grip {
+  touch-action: none;
+  cursor: grab;
+}
+.yq-cfg-grip:active {
+  cursor: grabbing;
+}
+/* 拖动进行中：不给任何行加 hover 灰底（原页面也是这样，只有被拖的那行是半透明的） */
+.yq-cfg.is-dragging .yq-cfg-row:hover {
+  background: transparent;
+}
+.yq-cfg.is-dragging .yq-cfg-row {
+  cursor: grabbing;
+}
+/* 自定义拖拽影像：白底不透明，避免和底下的行重影 */
+.yq-cfg-dragimage {
+  position: fixed !important;
+  top: -2000px !important;
+  left: -2000px !important;
+  z-index: 100000 !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 8px;
+  margin: 0 !important;
+  background: transparent !important;   /* 半透明、无底色（和语雀一致） */
+  border-radius: var(--yq-radius-sm);
+  color: var(--yq-text, #262626) !important;
+  opacity: 0.55 !important;
+  pointer-events: none;
+}
+/* 被拖走的行留下的空缺（语雀就是一片空白） */
+.yq-cfg-gap {
+  height: 36px;
+  margin: 0;
+  border-radius: var(--yq-radius-sm);
+  background: transparent;
+}
+.yq-cfg-dragimage .yq-cfg-grip {
+  opacity: 0.9;
+}
+/* ---------- 筛选面板（对齐语雀） ---------- */
+.yq-panel-filter {
+  width: 100%;
+}
+.yq-fp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+}
+.yq-fp-when {
+  color: var(--yq-text-2);
+  font-size: 14px;
+  flex: none;
+}
+.yq-fp-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--yq-text-2);
+}
+.yq-fp-row .yq-select {
+  flex: none;          /* 下拉不许被 flex 压扁 */
+}
+.yq-fp-row .yq-cond-input {
+  flex: 0 1 112px;
+  min-width: 96px;
+}
+.yq-fp-row {
+  gap: 6px;
+}
+.yq-cond-input {
+  height: 30px;
+  min-width: 130px;
+  flex: 1;
+}
+.yq-cond-blank {
+  flex: 1;
+}
+/* 工具栏文字角标：「1个筛选」 */
+.yq-tb-badge-text {
+  margin-left: 2px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: var(--yq-green-weak);
+  color: var(--yq-green);
+  font-size: 11px;
+  line-height: 16px;
+}
+/* ---------- 统一字段输入控件（antd v6） ---------- */
+/* 语雀 chip 实测：h22 / lh22 / fs14 / padding 0 6 / radius 4 / 无边框
+   （.lakex-table-select-item{border-radius:4px;height:22px;margin:0 4px 7px 0;padding:0 6px;font-size:14px;line-height:22px}） */
+.yq-chip {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.yq-fi-select,
+.yq-fi-date {
+  width: 100%;
+  min-width: 120px;
+}
+.yq-fi-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.yq-fi-progress .ant-progress {
+  flex: 1;
+}
+.yq-float .ant-select-dropdown .ant-select-item-option-selected,
+.yq-db .ant-select-dropdown .ant-select-item-option-selected {
+  background: var(--yq-bg-hover);
+}
+/* 单元格里的 antd 控件要撑满单元格 */
+.yq-cell-editing .ant-picker,
+.yq-cell-editing .ant-select,
+.yq-cell-editing .ant-input-number {
+  width: 100%;
+}
+/* ---------- 日期单元格：语雀的高亮落在单元格上（蓝环 + 右下蓝点），input 本身无边框圆角 ---------- */
+/* 编辑态内边距与文本单元格一致，保证日期文字起点 = 展示态（td 左 + 8） */
+.yq-table td.yq-cell.is-editing:has(.ant-picker) .yq-cell-editing {
+  padding: 7px 8px;
+  box-shadow: inset 0 0 0 2px var(--yq-edit-ring);
+}
+.yq-cell-editing .ant-picker {
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* 聚焦时也不要第二层高亮：唯一的选中标识是单元格蓝环 */
+.yq-cell-editing .ant-picker-focused,
+.yq-cell-editing .ant-picker:hover {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.yq-cell-editing .ant-picker-input > input {
+  height: 22px;
+  line-height: 22px;
+  padding: 0;
+  font-size: 14px;
+}
+/* 日历底部：今天（左），与语雀一致 */
+.yq-dp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+}
+.yq-dp-foot-btn {
+  /* 语雀：a{color:var(--yq-ant-link-color)} = #117cee，无下划线 */
+  color: #117cee;
+  font-size: 14px;
+  line-height: 22px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.yq-dp-foot-btn:hover {
+  color: #4a9bf5;
+  text-decoration: none;
+}
+/* 选项行：右侧 ⋯ */
+.yq-opt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.yq-opt-more {
+  border: 0;
+  background: transparent;
+  color: var(--yq-text-3);
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 13px;
+  opacity: 0;
+}
+.yq-opt-row:hover .yq-opt-more {
+  opacity: 1;
+}
+.yq-opt-create {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--yq-text-2);
+  font-size: 13px;
+}
+.yq-opt-create:hover {
+  background: var(--yq-bg-hover);
+}
+/* ---------- antd 下拉：改成语雀的样子（白底选中 + ✓、无搜索图标、语雀圆角阴影） ---------- */
+.yq-cell-editing .ant-select-selection-search-icon,
+.yq-float .yq-fi-select .ant-select-selection-search-icon {
+  display: none;
+}
+.yq-fi-select .ant-select-selector {
+  cursor: pointer;
+}
+.ant-select-dropdown {
+  border-radius: 8px !important;
+  box-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid var(--yq-border-2) !important;
+  background: var(--yq-popover-bg, #fff) !important;
+  padding: 4px 0 !important;
+}
+.ant-select-dropdown .ant-select-item {
+  height: 32px !important;
+  line-height: 32px !important;
+  padding: 0 12px !important;
+  color: var(--yq-text) !important;
+}
+/* 选中项：白底 + 自己画的 ✓（不要 antd 的绿底） */
+.ant-select-dropdown .ant-select-item-option-selected,
+.ant-select-dropdown .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+}
+.ant-select-dropdown .ant-select-item-option-state-icon {
+  display: none !important;
+}
+.ant-select-dropdown .ant-select-item-option-content {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.yq-opt-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.yq-opt-check {
+  color: var(--yq-text-2);
+  font-size: 13px;
+  line-height: 1;
+}
+/* ---------- 选项选择器（语雀结构：单元格里只有 chip + ▾，编辑浮层挂在单元格外部下方） ---------- */
+.yq-op-cell {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 5px 4px;
+  min-height: 22px;
+  padding: 0 16px 0 0;   /* 右侧给 ▾ 留位 */
+  cursor: pointer;
+  position: relative;
+}
+.yq-op-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  position: relative;
+}
+/* × 在 chip 内部右侧：语雀 .lakex-table-dropdown-selected-item 给 × 留出内右距 */
+.yq-op-tag > .yq-chip {
+  padding-right: 22px;
+}
+.yq-op-tag > .yq-chip:last-child {
+  padding-right: 6px;
+}
+/* 语雀 .lakex-table-select-close-action：16×16 / radius 4 / 贴 chip 右侧 */
+.yq-op-x {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  color: var(--yq-text-3);
+  cursor: pointer;
+  flex: none;
+}
+.yq-op-x:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.yq-op-arrow {
+  position: absolute;
+  top: 8px;
+  right: 5px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--yq-text-3);
+}
+/* 语雀 .lakex-table-dropdown-celleditor：316 宽 / padding 8 / radius 8 / 1px 边 + 4px 扩散阴影 */
+.yq-op-pop {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  background: var(--yq-popover-bg, #fff);
+  border: 1px solid var(--yq-border-2);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04);
+}
+/* 语雀：搜索框无边框、无焦点环（ant-input-borderless） */
+.yq-float .yq-op-search input:focus,
+.yq-db .yq-op-search input:focus,
+.yq-db .yq-cell-editing input:focus,
+.yq-db .yq-cell-editing textarea:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+/* 语雀 .lakex-table-dropdown-search：高 38 / 底部分隔线 */
+.yq-op-search {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border-bottom: 1px solid var(--yq-border);
+}
+.yq-op-search input {
+  width: 100%;
+  height: 30px;
+  padding: 0 11px;
+  font-size: 14px;
+  color: var(--yq-text);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+}
+.yq-op-search input::placeholder {
+  color: var(--yq-text-3);
+}
+.yq-op-list {
+  max-height: 228px;
+  overflow-y: auto;
+}
+/* 语雀 .lakex-table-dropdown-item：h32 / padding 4 16 / radius 6 / 下间距 4 */
+.yq-op-item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  margin-bottom: 4px;
+  padding: 4px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.yq-op-item:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-op-item > .yq-chip {
+  margin-left: 16px;   /* 语雀 item-text margin-left:16px，给左侧 ✓ 让位 */
+}
+/* 语雀 lt-icon-Check：绝对定位 left 8，未选中就空着 */
+.yq-op-check {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: var(--yq-text-3);
+}
+/* 语雀 lt-icon-MoreHorizontal：hover 选项行才出现 */
+.yq-op-item .yq-opt-more {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.yq-op-item:hover .yq-opt-more {
+  opacity: 1;
+}
+.yq-op-create {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--yq-text-2);
+  cursor: pointer;
+}
+.yq-op-create:hover {
+  background: var(--yq-bg-hover);
+}
+.yq-op-empty {
+  padding: 22px 0;
+  text-align: center;
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+/* ------------------------------------------------------------------ */
+/* 筛选面板：按语雀 2026-11 实测重做（672 宽 / 行高 32 / 分组灰底 6px） */
+/* ------------------------------------------------------------------ */
+.yq-panel-filter {
+  width: 100%;
+}
+.yq-panel-body.is-filter {
+  padding: 8px;
+}
+.yq-fp-tip {
+  padding: 4px 2px 10px;
+  color: var(--yq-text-3);
+  font-size: 13px;
+}
+.yq-fp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.yq-fp-op {
+  width: 60px;
+  flex: none;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.yq-fp-when {
+  color: var(--yq-text-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+.yq-fp-thing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.yq-fp-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 120px;
+  flex: none;
+}
+.yq-fp-val {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+}
+.yq-fp-set {
+  width: 32px;
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+.yq-db .yq-fp-more,
+.yq-float .yq-fp-more {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--yq-text-3);
+  cursor: pointer;
+}
+.yq-db .yq-fp-more:hover,
+.yq-float .yq-fp-more:hover {
+  background: var(--yq-bg-chip);
+  color: var(--yq-text-1);
+}
+.yq-fp-group {
+  flex: 1;
+  min-width: 0;
+  background: #fafafa;
+  border-radius: 6px;
+  padding: 8px 8px 0;
+}
+.yq-db .yq-fp-add,
+.yq-float .yq-fp-add {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--yq-text-3);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.yq-db .yq-fp-add:hover,
+.yq-float .yq-fp-add:hover {
+  background: var(--yq-bg-chip);
+  color: var(--yq-text-1);
+}
+.yq-fp-hr {
+  height: 1px;
+  background: var(--yq-border);
+  margin: 4px 0 8px;
+}
+.yq-db .yq-fp-del,
+.yq-float .yq-fp-del {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--yq-red, #d8203c);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.yq-db .yq-fp-del:hover,
+.yq-float .yq-fp-del:hover {
+  background: var(--yq-bg-chip);
+}
+/* antd Select 统一成面板里的 30px 尺寸 */
+.yq-db .yq-ant-sel,
+.yq-float .yq-ant-sel {
+  width: 100%;
+}
+.yq-db .yq-ant-sel .ant-select-selector,
+.yq-float .yq-ant-sel .ant-select-selector {
+  height: 30px !important;
+  padding: 0 8px !important;
+  border-radius: 4px !important;
+  font-size: 13px !important;
+}
+.yq-db .yq-ant-sel .ant-select-selection-item,
+.yq-db .yq-ant-sel .ant-select-selection-placeholder,
+.yq-float .yq-ant-sel .ant-select-selection-item,
+.yq-float .yq-ant-sel .ant-select-selection-placeholder {
+  line-height: 28px !important;
+  font-size: 13px !important;
+}
+/* 筛选行的垂直尺寸锁死：语雀一行就是 32 */
+.yq-fp-row {
+  min-height: 32px;
+}
+.yq-fp-thing,
+.yq-fp-val,
+.yq-fp-field {
+  height: 32px;
+}
+.yq-fp-thing > .yq-ant-sel {
+  flex: none;
+}
+.yq-fp-val > .ant-picker,
+.yq-fp-val > .ant-select,
+.yq-fp-val > .ant-input,
+.yq-fp-val > .ant-input-number {
+  height: 32px !important;
+  width: 100%;
+}
+.yq-fp-val .ant-picker-input > input,
+.yq-fp-val .ant-input {
+  height: 30px !important;
+  font-size: 14px !important;
+}
+.yq-fp-field .yq-ant-sel {
+  flex: 1;
+  min-width: 0;
+}
+/* 旧筛选样式残留的 padding 会把 32px 行撑成 44px */
+.yq-fp-row {
+  padding: 0 !important;
+}
+.yq-fp-field .ant-select-prefix,
+.yq-fp-field .yq-ico {
+  margin-right: 4px;
+  color: var(--yq-text-3);
+}
+/* 编辑态：td 自己不要留 padding，否则绝对定位的 .yq-cell-editing 只能铺满 padding box，
+   内嵌蓝环会往里缩一圈（对齐语雀：环 = 单元格边框内侧） */
+.yq-table td.yq-cell.is-editing {
+  padding: 0 !important;
+}
+/* ---- 选项设置：标题行 + 「颜色」自动配色开关（语雀 m08651） ---- */
+.yq-db .yq-label-row,
+.yq-float .yq-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+}
+.yq-db .yq-label-row > .yq-label,
+.yq-float .yq-label-row > .yq-label {
+  margin: 0;
+}
+.yq-db .yq-color-toggle,
+.yq-float .yq-color-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--yq-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+/* Obsidian 的 checkbox 用 appearance:none + 自己的图标，accent-color 完全无效 →
+   这里自己画一个和语雀一致的绿色圆角勾选框 */
+.yq-db .yq-color-toggle input,
+.yq-float .yq-color-toggle input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--yq-border-2);
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  flex: none;
+}
+.yq-db .yq-color-toggle input:checked,
+.yq-float .yq-color-toggle input:checked {
+  background-color: var(--yq-green);
+  border-color: var(--yq-green);
+  /* 对勾用 SVG 画，避免伪元素在不同渲染缩放下变形 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3.9 8.7l2.7 2.6 5.5-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+.yq-color-wrap {
+  padding: 0;
+}
+/* D06：Shift 区域选中（浅蓝底），单格选中仍是 2px 蓝环 */
+.yq-table td.yq-cell.is-range-sel {
+  background: rgba(47, 142, 244, 0.08);
+}
+/* D09/F04：删除确认弹层（antd Confirm 风格） */
+.yq-confirm-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 4200;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.yq-confirm {
+  box-sizing: border-box;
+  width: 416px;
+  padding: 20px 24px 16px;
+  border-radius: 8px;
+  background: var(--yq-popover-bg, #fff);
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+.yq-confirm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.yq-confirm-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--yq-text-1);
+}
+.yq-confirm-desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--yq-text-3);
+}
+.yq-confirm-foot {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.yq-confirm .yq-confirm-foot .yq-btn {
+  height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--yq-border-2);
+  background: var(--yq-bg);
+  color: var(--yq-text-1);
+  /* Obsidian 给 button 加了 input 阴影，这里必须显式清掉，否则按钮外面有一圈灰边 */
+  box-shadow: none !important;
+}
+.yq-confirm .yq-confirm-foot .yq-btn:hover,
+.yq-confirm .yq-confirm-foot .yq-btn:focus,
+.yq-confirm .yq-confirm-foot .yq-btn:focus-visible {
+  box-shadow: none !important;
+}
+.yq-confirm .yq-confirm-foot .yq-btn:hover {
+  border-color: var(--yq-green);
+  color: var(--yq-green);
+}
+/* 危险按钮：白底 + 红框 + 红字（和用户给的参考一致） */
+.yq-confirm .yq-confirm-foot .yq-btn.is-danger {
+  background: var(--yq-bg);
+  color: var(--yq-red, #d8203c);
+  border-color: var(--yq-red, #d8203c);
+}
+.yq-confirm .yq-confirm-foot .yq-btn.is-danger:hover {
+  background: rgba(216, 32, 60, 0.06);
+  color: var(--yq-red, #d8203c);
+  border-color: var(--yq-red, #d8203c);
+}
+/* D06：冻结列是实底（要挡住滚动内容），选区底色得叠成背景图才看得见 */
+.yq-table td.yq-cell.is-range-sel,
+.yq-table td.yq-cell.is-frozen.is-range-sel {
+  background-image: linear-gradient(rgba(47, 142, 244, 0.1), rgba(47, 142, 244, 0.1));
+}
+.theme-dark .yq-table td.yq-cell.is-range-sel,
+.theme-dark .yq-table td.yq-cell.is-frozen.is-range-sel {
+  background-image: linear-gradient(rgba(47, 142, 244, 0.22), rgba(47, 142, 244, 0.22));
+}
+/* 危险菜单项 hover 不该整块变红（语雀只有文字是红的） */
+.yq-db .yq-menu-item.is-danger:hover,
+.yq-float .yq-menu-item.is-danger:hover {
+  background: rgba(216, 32, 60, 0.08);
+  color: var(--yq-red, #d8203c);
+}
+/* D07：右下角填充手柄（拖拽填充）+ 预览虚线框 */
+.yq-table td.yq-cell {
+  position: relative;
+}
+.yq-table td.yq-cell .yq-fill-handle {
+  /* 语雀实测：7×7（border-box），2px 背景色描边、radius .5px，右/下各内缩 2/1px */
+  position: absolute;
+  right: 1px;
+  bottom: 1.5px;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  background: var(--yq-edit-ring);
+  border: 2px solid var(--yq-bg);
+  border-radius: 0.5px;
+  cursor: crosshair;
+  z-index: 34;
+}
+/* 选中单元格时整行淡青底（语雀实测 rgba(94,211,217,.1)，选中格本身保持白底） */
+.yq-table td.yq-cell.is-row-sel {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.1), rgba(94, 211, 217, 0.1));
+}
+.yq-table td.yq-cell.is-frozen.is-row-sel {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.1), rgba(94, 211, 217, 0.1));
+}
+.theme-dark .yq-table td.yq-cell.is-row-sel,
+.theme-dark .yq-table td.yq-cell.is-frozen.is-row-sel {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.16), rgba(94, 211, 217, 0.16));
+}
+.yq-table td.yq-cell.is-fill-preview {
+  /* 只铺底色，不逐格描边（语雀拖拽时是一整块淡蓝，不做分格框线） */
+  background-image: linear-gradient(rgba(47, 142, 244, 0.1), rgba(47, 142, 244, 0.1));
+}
+/* 选中格必须是「比表格底更亮」的一层（语雀 bg-primary），手柄的白描边才不外露 */
+.yq-table td.yq-cell.is-cell-selected {
+  background-color: var(--yq-popover-bg, #fff);
+  background-image: none;
+}
+.yq-table td.yq-cell.is-cell-selected .yq-fill-handle,
+.yq-table td.yq-cell.is-editing .yq-fill-handle,
+.yq-cell-editing::after {
+  border-color: var(--yq-popover-bg, #fff);
+}
+/* 选中/编辑态的 2px 蓝环：画成覆盖层，层级高于右下角手柄，
+   这样手柄的 2px 白描边不会在环上切出白色缺口（语雀同样是把环画在手柄之上） */
+.yq-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: inset 0 0 0 2px var(--yq-edit-ring);
+}
+/* 环的右下角补齐：right/bottom 各内缩 0.5px 后，角上会缺约 1 平方 px（语雀的环是整块 inset shadow，角是满的） */
+.yq-ring::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  height: 2px;
+  background: var(--yq-edit-ring);
+}
+/* H01 文本颜色面板：语雀 .lakex-table-text-color-picker —— 6 列 × 2 行、每格 24、色块 18、右上关闭 */
+.yq-tc-pop {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 2px;
+  background: var(--yq-popover-bg, #fff);
+  border: 1px solid var(--yq-border-2);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04);
+}
+.yq-tc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 24px);
+  grid-auto-rows: 24px;
+  width: 144px;
+  gap: 0;
+}
+.yq-db .yq-tc-cell,
+.yq-float .yq-tc-cell {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 色块本体：18×18 / radius 2（与语雀一致，间隙靠 cell 的 2px padding） */
+.yq-db .yq-tc-sw,
+.yq-float .yq-tc-sw {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+}
+.yq-db .yq-tc-sw.is-empty,
+.yq-float .yq-tc-sw.is-empty {
+  position: relative;
+  border: 1px solid var(--yq-border-2);
+  background: transparent;
+  overflow: hidden;
+}
+.yq-db .yq-tc-sw.is-empty::after,
+.yq-float .yq-tc-sw.is-empty::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 18px;
+  height: 2px;
+  background: #e4495b;
+  transform: rotate(-45deg);
+}
+.yq-db .yq-tc-cell:hover,
+.yq-float .yq-tc-cell:hover {
+  box-shadow: inset 0 0 0 1px var(--yq-border-2);
+}
+.yq-db .yq-tc-cell.is-on,
+.yq-float .yq-tc-cell.is-on {
+  box-shadow: inset 0 0 0 2px var(--yq-edit-ring);
+}
+.yq-db .yq-tc-close,
+.yq-float .yq-tc-close {
+  width: 24px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 6px 6px 0;
+  background: transparent;
+  color: var(--yq-text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+.yq-db .yq-tc-close:hover,
+.yq-float .yq-tc-close:hover {
+  background: var(--yq-bg-hover);
+  color: var(--yq-text-1);
+}
+/* ===== 整列选中（左键点表头）：与语雀一致，表头与该列其余格淡青 ===== */
+.yq-table td.yq-cell.is-col-sel {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.1), rgba(94, 211, 217, 0.1));
+}
+.yq-table > thead > tr > th.yq-th.is-sel {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.1), rgba(94, 211, 217, 0.1));
+}
+.theme-dark .yq-table td.yq-cell.is-col-sel,
+.theme-dark .yq-table > thead > tr > th.yq-th.is-sel {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.16), rgba(94, 211, 217, 0.16));
+}
+/* 菜单：列够宽、快捷键完整、label 与快捷键拉开距离 */
+.yq-float .yq-menu {
+  min-width: 220px;
+}
+.yq-float .yq-menu-item {
+  height: 34px;
+  font-size: 13px;
+  gap: 8px;
+  padding: 0 10px;
+}
+.yq-float .yq-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.yq-float .yq-menu-hint {
+  flex: none;
+  margin-left: 18px;
+  font-size: 12px;
+  color: var(--yq-text-3);
+  white-space: nowrap;
+}
+.yq-menu-icon.is-red,
+.yq-menu-item:hover .yq-menu-icon.is-red {
+  color: var(--yq-red, #d8203c);
+}
+/* 表头 hover 出现的小三角（点击打开列菜单），对标语雀 header 右侧 caret */
+.yq-table thead th.yq-th { position: relative; }
+.yq-db .yq-th-caret,
+.yq-float .yq-th-caret {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.yq-table thead th.yq-th:hover .yq-th-caret { display: flex; }
+.yq-db .yq-th-caret:hover,
+.yq-float .yq-th-caret:hover { background: var(--yq-border); }
+.yq-th-caret-tri {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--yq-text-3);
+}
+/* C14 高亮重复值：重复值单元格铺琥珀底（语雀实测 rgb(241,230,182)）。
+   选区/整列选中/选中格本身优先，不要被这一层盖掉。 */
+.yq-table td.yq-cell.is-dup:not(.is-range-sel):not(.is-cell-selected) {
+  background-image: linear-gradient(rgb(241, 230, 182), rgb(241, 230, 182));
+}
+.theme-dark .yq-table td.yq-cell.is-dup:not(.is-range-sel):not(.is-cell-selected) {
+  background-image: linear-gradient(rgba(241, 230, 182, 0.24), rgba(241, 230, 182, 0.24));
+}
+/* 勾选行：冻结列是实底，必须单独叠一层青底，否则整行只有非冻结列变色 */
+.yq-table tbody tr.yq-row.is-selected > td.yq-cell.is-frozen {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.1), rgba(94, 211, 217, 0.1));
+}
+.theme-dark .yq-table tbody tr.yq-row.is-selected > td.yq-cell.is-frozen {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.16), rgba(94, 211, 217, 0.16));
+}
+/* Obsidian 主题给 input[type=checkbox]:hover / :active 会染成主题强调色（紫），这里全部压回语雀绿 */
+.yq-db .yq-checkbox:hover,
+.yq-float .yq-checkbox:hover,
+.yq-db .yq-checkbox:focus,
+.yq-float .yq-checkbox:focus,
+.yq-db .yq-checkbox:active,
+.yq-float .yq-checkbox:active {
+  background-color: transparent;
+  border-color: var(--yq-border-3);
+  box-shadow: none;
+}
+.yq-db .yq-checkbox:checked:hover,
+.yq-float .yq-checkbox:checked:hover,
+.yq-db .yq-checkbox:checked:focus,
+.yq-float .yq-checkbox:checked:focus,
+.yq-db .yq-checkbox:checked:active,
+.yq-float .yq-checkbox:checked:active,
+.yq-db .yq-checkbox:indeterminate:hover,
+.yq-float .yq-checkbox:indeterminate:hover,
+.yq-db .yq-checkbox:indeterminate:active,
+.yq-float .yq-checkbox:indeterminate:active {
+  background-color: #00b96b;
+  border-color: #00b96b;
+  box-shadow: none;
+}
+/* 行拖拽（dnd-kit sortable）：被拖行半透明 + 轻阴影，其它行由 transform 实时让位 */
+.yq-table tbody tr.yq-row.is-dragging > td {
+  opacity: 0.6;
+}
+.yq-g-grip {
+  cursor: grab;
+  touch-action: none;
+}
+.yq-table tbody tr.yq-row.is-dragging .yq-g-grip {
+  cursor: grabbing;
+}
+/* 拖动落点提示线 */
+.yq-table tbody tr.yq-row.is-drop {
+  background-image: linear-gradient(var(--yq-bg-soft), var(--yq-bg-soft));
+}
+.yq-table tbody tr.yq-row.is-drop > td {
+  background-image: linear-gradient(var(--yq-bg-soft), var(--yq-bg-soft));
+}
+/* 行自带 z-index:30 的层叠上下文：编辑中的行整体抬起来，
+   否则下一行（同为 30、DOM 更后）会压住本行的编辑浮层与日历面板 */
+.yq-table tbody tr.yq-row:has(td.yq-cell.is-editing) {
+  z-index: 300;
+  position: relative;
+}
+/* 编辑中的单元格层级必须高于冻结列(60/80)与表头(86)：不改 position，避免破坏 sticky */
+.yq-table > tbody > tr > td.yq-cell.is-editing {
+  z-index: 300 !important;
+}
+
+
+/* ── 单元格日期面板：唯一一份规则（历史变体已全删） ──
+   位置：贴编辑单元格左下 + 4px；空间不足时由组件加 .is-up / .is-right 翻转
+   层级：编辑格抬到 300，压过冻结列(60/80)与表头(86)；面板 320
+   动画：Electron 后台会把 antd 的 zoom 动画卡在 scale(0)，必须禁用 */
+.yq-table > tbody > tr > td.yq-cell.is-editing {
+  z-index: 300 !important;
+}
+.yq-table tbody tr.yq-row:has(td.yq-cell.is-editing) {
+  position: relative;
+  z-index: 299;
+}
+.yq-cell-editing .ant-picker-dropdown,
+.yq-table td.yq-cell.is-editing .ant-picker-dropdown {
+  left: 0 !important;
+  top: 100% !important;
+  margin-top: 4px !important;
+  z-index: 320 !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.yq-table td.yq-cell.is-editing .ant-picker-dropdown.is-up {
+  top: auto !important;
+  bottom: 100% !important;
+  margin-top: 0 !important;
+  margin-bottom: 4px !important;
+}
+.yq-table td.yq-cell.is-editing .ant-picker-dropdown.is-right {
+  left: auto !important;
+  right: 0 !important;
+}
+.yq-picker-pop .ant-picker-panel-container {
+  border-radius: 8px !important;
+  box-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04) !important;
+}
+/* antd 图标尺寸别被 Obsidian 的 svg 规则吃掉 */
+.yq-picker-pop .ant-picker-header > button svg,
+.yq-picker-pop .ant-picker-header-view button svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+
+/* 日历头部：Obsidian 会给 button 加边框/背景，这里统一还原成语雀的样子 */
+.yq-picker-pop .ant-picker-header button {
+  height: 24px !important;
+  min-width: 24px !important;
+  padding: 0 4px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--yq-text-3, #8a8f8d) !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.yq-picker-pop .ant-picker-header button:hover {
+  background: transparent !important;
+  color: var(--yq-text-1, #262626) !important;
+}
+.yq-picker-pop .ant-picker-header-view {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.yq-picker-pop .ant-picker-header-view button {
+  color: var(--yq-text-1, #262626) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+.yq-picker-pop .ant-picker-header > button svg,
+.yq-picker-pop .ant-picker-header-view button svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+
+/* 日历面板：按语雀（antd v4 观感）重设头部高度与圆形日格 */
+.yq-picker-pop .ant-picker-panel-container {
+  border-radius: 8px;
+  box-shadow: 0 8px 16px 4px rgba(0, 0, 0, 0.04);
+}
+.yq-picker-pop .ant-picker-header {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--yq-border-1, #e7e9e8);
+}
+.yq-picker-pop .ant-picker-header-view {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  line-height: 40px;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.yq-picker-pop .ant-picker-header-view button {
+  height: 40px;
+  line-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--yq-text-1, #262626);
+  font-size: 14px;
+  font-weight: 600;
+}
+.yq-picker-pop .ant-picker-header > button {
+  height: 40px;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--yq-text-3, #8a8f8d);
+}
+.yq-picker-pop .ant-picker-header > button:hover {
+  background: transparent;
+  color: var(--yq-text-1, #262626);
+}
+.yq-picker-pop .ant-picker-header > button svg {
+  width: 12px;
+  height: 12px;
+}
+.yq-picker-pop .ant-picker-content th {
+  height: 32px;
+  font-size: 12px;
+  color: var(--yq-text-3, #8a8f8d);
+  font-weight: 400;
+}
+.yq-picker-pop .ant-picker-cell {
+  padding: 4px 0;
+}
+.yq-picker-pop .ant-picker-cell .ant-picker-cell-inner {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 50%;
+  font-size: 14px;
+}
+.yq-picker-pop .ant-picker-cell:hover .ant-picker-cell-inner {
+  background: var(--yq-bg-soft, #f5f5f5);
+}
+.yq-picker-pop .ant-picker-cell-selected .ant-picker-cell-inner,
+.yq-picker-pop .ant-picker-cell-selected:hover .ant-picker-cell-inner {
+  background: var(--yq-green, #29ad76);
+  color: #fff;
+}
+.yq-picker-pop .ant-picker-cell-today .ant-picker-cell-inner::before {
+  border: 1px solid var(--yq-green, #29ad76);
+  border-radius: 50%;
+}
+.yq-picker-pop .yq-dp-foot {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-top: 1px solid var(--yq-border-1, #e7e9e8);
+}
+.yq-picker-pop .yq-dp-foot-btn {
+  color: #117cee;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+/* 日历面板本体：清掉 antd 的 zoom 动画残留（Electron 后台会卡在半透明）*/
+.yq-picker-pop {
+  animation: none !important;
+  opacity: 1 !important;
+}
+.yq-picker-pop .ant-picker-panel-container,
+.yq-picker-pop .ant-picker-panel {
+  background: var(--yq-popover-bg, #fff);
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+
+/* antd 的 zoom 动画在 Electron 后台会卡在 scale(0)：必须显式清 transform */
+.yq-picker-pop,
+.yq-picker-pop.ant-picker-dropdown {
+  transform: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+.yq-picker-pop .ant-picker-header-view {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+}
+/* 钉位前先隐藏，避免 antd 定位 → 我们重定位造成「位置跳一下」 */
+
+
+/* 日历（对齐语雀 antd v4 默认）：年月间距 8px、footer 无线、header/footer 高度 40/43 */
+.yq-picker-pop .ant-picker-header {
+  display: flex !important;
+  align-items: center !important;
+  height: 40px !important;
+  padding: 0 8px !important;
+  border-bottom: 0 !important;
+}
+.yq-picker-pop .ant-picker-header-view {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  height: 40px !important;
+  line-height: 40px !important;
+}
+.yq-picker-pop .ant-picker-header-view button {
+  margin: 0 !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--yq-text-1, #262626) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+.yq-picker-pop .ant-picker-header > button {
+  height: 40px !important;
+  width: 24px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--yq-text-3, #8a8f8d) !important;
+}
+.yq-picker-pop .ant-picker-header > button svg,
+.yq-picker-pop .ant-picker-header-view button svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+.yq-picker-pop .ant-picker-footer {
+  height: 43px !important;
+  padding: 0 12px !important;
+  border-top: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.yq-picker-pop .ant-picker-footer * {
+  border-top: 0 !important;
+}
+.yq-picker-pop .ant-picker-today-btn {
+  color: #117cee !important;
+  font-size: 13px !important;
+  margin: 0 !important;
+}
+.yq-picker-pop .ant-picker-presets,
+.yq-picker-pop .ant-picker-footer-extra {
+  border: 0 !important;
+}
+
+
+/* 面板偏移：语雀是「左贴单元格左边、上 = 单元格下沿 + 4」 */
+/* 偏移由 JS 量出的 --yq-dx/--yq-dy 决定，见下方 */
+.yq-picker-pop .ant-picker-header-view button + button {
+  margin-left: 8px !important;
+}
+
+
+/* 面板位置修正：JS 量出实际偏差后写 --yq-dx/--yq-dy，修正完成才显示 */
+
+
+/* 分隔线：语雀在 .ant-picker-panel 的 border-bottom（1px rgba(0,0,0,.06)），不在 footer 上 */
+.yq-picker-pop .ant-picker-panel {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 日期编辑态：输入框占满单元格、右侧留出图标位，× 与日历图标并排且都落在单元格内 */
+.yq-cell-editing .ant-picker {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 2px 0 0 !important;
+  column-gap: 2px;
+}
+.yq-cell-editing .ant-picker .ant-picker-input {
+  padding-right: 18px !important;
+}
+.yq-cell-editing .ant-picker .ant-picker-input > input {
+  padding-right: 0 !important;
+}
+.yq-cell-editing .ant-picker .ant-picker-suffix {
+  margin-inline-start: 0 !important;
+  position: absolute;
+  inset-inline-end: 2px;
+}
+.yq-cell-editing .ant-picker .ant-picker-clear {
+  position: absolute;
+  inset-inline-end: 18px;
+  right: 18px;
+}
+
+
+/* 面板定位完全由 JS 决定：position:fixed + left/top 0 + translate(--yq-x/--yq-y)，不再让 antd 算 */
+
+
+/* 编辑态常显清除按钮：语雀日期单元格里 × 与日历图标并排常显 */
+.yq-cell-editing .ant-picker .ant-picker-clear {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  color: #a8aaa9 !important;
+  font-size: 12px !important;
+}

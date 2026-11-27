@@ -1,0 +1,19 @@
+# 依赖
+node_modules/
+
+# 构建产物（由 npm run build / node scripts/build-all.mjs 生成）
+main.js
+*.map
+
+# dev 预览产物（node dev/build-preview.mjs 生成）
+dev/preview.js
+dev/preview.css
+
+# 临时/试验文件（antd 体积测试、打包探针等）
+.tmp-test/
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+*.log
+.obsidian/

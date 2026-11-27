@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "id": "db_000ufrc0",
+  "name": "泛读书单",
+  "fields": [
+    {
+      "id": "f_00017plc",
+      "name": "日期",
+      "type": "date",
+      "width": 150,
+      "isPrimary": true,
+      "dateFormat": "ym"
+    },
+    {
+      "id": "f_0002hskq",
+      "name": "书名",
+      "type": "text",
+      "width": 300
+    },
+    {
+      "id": "f_0003ktlc",
+      "name": "作者",
+      "type": "text",
+      "width": 150
+    },
+    {
+      "id": "f_00047mor",
+      "name": "状态",
+      "type": "select",
+      "width": 100,
+      "options": [
+        {
+          "id": "o_000c8m1i",
+          "name": "已读完",
+          "color": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "f_0005ziso",
+      "name": "时长",
+      "type": "number",
+      "width": 90,
+      "precision": 1
+    },
+    {
+      "id": "f_0006gzmp",
+      "name": "蓝思&AR",
+      "type": "text",
+      "width": 110
+    },
+    {
+      "id": "f_00071jtm",
+      "name": "字数",
+      "type": "number",
+      "width": 100,
+      "precision": 0
+    },
+    {
+      "id": "f_0008n8o3",
+      "name": "评分",
+      "type": "rating",
+      "width": 110,
+      "ratingMax": 5
+    },
+    {
+      "id": "f_0009gqok",
+      "name": "类型",
+      "type": "multiselect",
+      "width": 190,
+      "options": [
+        {
+          "id": "o_000dkqmw",
+          "name": "fiction",
+          "color": "green"
+        },
+        {
+          "id": "o_000ehj30",
+          "name": "Fantasy",
+          "color": "blue"
+        },
+        {
+          "id": "o_000fnfpm",
+          "name": "Young Adult",
+          "color": "orange"
+        }
+      ]
+    },
+    {
+      "id": "f_000aelpj",
+      "name": "备注",
+      "type": "longtext",
+      "width": 220
+    },
+    {
+      "id": "f_000b44or",
+      "name": "查看链接",
+      "type": "link",
+      "width": 140
+    }
+  ],
+  "records": [
+    {
+      "id": "r_00Harr",
+      "cells": {
+        "f_00017plc": 1727712000000,
+        "f_0002hskq": "Harry Potter and the Sorcerer's Stone 1",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_00047mor": "o_000c8m1i",
+        "f_0005ziso": 13.5,
+        "f_00071jtm": 77508,
+        "f_0008n8o3": 5,
+        "f_0009gqok": [
+          "o_000dkqmw",
+          "o_000ehj30"
+        ]
+      },
+      "createdAt": 1794376604934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_01The",
+      "cells": {
+        "f_00017plc": 1727712000000,
+        "f_0002hskq": "The BFG",
+        "f_0003ktlc": "Roald Dahl",
+        "f_00047mor": "o_000c8m1i",
+        "f_0005ziso": 6.5,
+        "f_00071jtm": 37568,
+        "f_0008n8o3": 3,
+        "f_0009gqok": [
+          "o_000dkqmw",
+          "o_000fnfpm"
+        ]
+      },
+      "createdAt": 1794463004934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_02Diar",
+      "cells": {
+        "f_00017plc": 1727712000000,
+        "f_0002hskq": "Diary of a Wimpy Kid 1",
+        "f_0003ktlc": "Jeff Kinney",
+        "f_00047mor": "o_000c8m1i",
+        "f_0005ziso": 4,
+        "f_00071jtm": 19784,
+        "f_0008n8o3": 1,
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ],
+        "f_000aelpj": "不合适，过于简单"
+      },
+      "createdAt": 1794549404934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_03The",
+      "cells": {
+        "f_00017plc": 1730390400000,
+        "f_0002hskq": "The Hunger Games",
+        "f_0003ktlc": "Suzanne Collins",
+        "f_00047mor": "o_000c8m1i",
+        "f_0005ziso": 16.5,
+        "f_00071jtm": 99750,
+        "f_0008n8o3": 4,
+        "f_0009gqok": [
+          "o_000dkqmw",
+          "o_000fnfpm"
+        ],
+        "f_000aelpj": "故事设定有点智障，整体难度非常合适"
+      },
+      "createdAt": 1794635804934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_04Harr",
+      "cells": {
+        "f_00017plc": 1793462400000,
+        "f_0002hskq": "Harry Potter and the Cursed Child",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ]
+      },
+      "createdAt": 1794722204934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_05Harr",
+      "cells": {
+        "f_00017plc": 1793462400000,
+        "f_0002hskq": "Harry Potter and the Deathly Hallows 7",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ]
+      },
+      "createdAt": 1794808604934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_06Harr",
+      "cells": {
+        "f_00017plc": 1793462400000,
+        "f_0002hskq": "Harry Potter and the Prisoner of Azkaban 3",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ]
+      },
+      "createdAt": 1794895004934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_07Harr",
+      "cells": {
+        "f_00017plc": 1793462400000,
+        "f_0002hskq": "Harry Potter and the Chamber of Secrets 2",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_00071jtm": 84799,
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ]
+      },
+      "createdAt": 1794981404934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_08Harr",
+      "cells": {
+        "f_00017plc": 1793462400000,
+        "f_0002hskq": "Harry Potter and the Goblet of Fire 4",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ]
+      },
+      "createdAt": 1795067804934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_09Harr",
+      "cells": {
+        "f_00017plc": 1793462400000,
+        "f_0002hskq": "Harry Potter and the Order of the Phoenix 5",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ]
+      },
+      "createdAt": 1795154204934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_10Harr",
+      "cells": {
+        "f_00017plc": 1793462400000,
+        "f_0002hskq": "Harry Potter and the Half-Blood Prince 6",
+        "f_0003ktlc": "J.K. Rowling",
+        "f_0009gqok": [
+          "o_000dkqmw"
+        ]
+      },
+      "createdAt": 1795240604934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    },
+    {
+      "id": "r_11Char",
+      "cells": {
+        "f_00017plc": 1780243200000,
+        "f_0002hskq": "Charlie And The Chocolate Factory",
+        "f_0003ktlc": "Roald Dahl",
+        "f_00047mor": "o_000c8m1i",
+        "f_0005ziso": 8.2,
+        "f_00071jtm": 30644,
+        "f_0008n8o3": 2,
+        "f_0009gqok": [
+          "o_000dkqmw",
+          "o_000fnfpm"
+        ],
+        "f_000aelpj": "还是不看 Roald Dahl 了，有点幼稚了，对于大龄青年来说"
+      },
+      "createdAt": 1795327004934,
+      "updatedAt": 1795413404934,
+      "createdBy": "我",
+      "updatedBy": "我"
+    }
+  ],
+  "views": [
+    {
+      "id": "v_000scnxd",
+      "name": "表格视图",
+      "type": "grid",
+      "filters": [],
+      "filterConjunction": "and",
+      "sorts": [
+        {
+          "id": "s_000t28sk",
+          "fieldId": "f_00017plc",
+          "desc": false
+        }
+      ],
+      "search": "",
+      "hiddenFields": [],
+      "fieldOrder": [
+        "f_00017plc",
+        "f_0002hskq",
+        "f_0003ktlc",
+        "f_00047mor",
+        "f_0005ziso",
+        "f_0006gzmp",
+        "f_00071jtm",
+        "f_0008n8o3",
+        "f_0009gqok",
+        "f_000aelpj",
+        "f_000b44or"
+      ],
+      "rowHeight": "short",
+      "kanbanProps": [],
+      "galleryProps": [],
+      "formFieldIds": [],
+      "formTitle": "信息收集表",
+      "formDesc": "",
+      "formSubmitText": "提交"
+    },
+    {
+      "id": "v_l9a2ykjz",
+      "name": "表单",
+      "type": "form",
+      "filters": [],
+      "filterConjunction": "and",
+      "sorts": [],
+      "search": "",
+      "hiddenFields": [],
+      "fieldOrder": [
+        "f_00017plc",
+        "f_0002hskq",
+        "f_0003ktlc",
+        "f_00047mor",
+        "f_0005ziso",
+        "f_0006gzmp",
+        "f_00071jtm",
+        "f_0008n8o3",
+        "f_0009gqok",
+        "f_000aelpj",
+        "f_000b44or"
+      ],
+      "rowHeight": "short",
+      "kanbanProps": [],
+      "galleryProps": [],
+      "formFieldIds": [
+        "f_00017plc",
+        "f_0002hskq",
+        "f_0003ktlc",
+        "f_00047mor",
+        "f_0005ziso",
+        "f_0006gzmp",
+        "f_00071jtm",
+        "f_0008n8o3",
+        "f_0009gqok",
+        "f_000aelpj",
+        "f_000b44or"
+      ],
+      "formTitle": "信息收集表",
+      "formDesc": "",
+      "formSubmitText": "提交"
+    }
+  ],
+  "activeViewId": "v_000scnxd",
+  "updatedAt": 1795414054847
+}
