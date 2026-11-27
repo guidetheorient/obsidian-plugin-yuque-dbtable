@@ -17,3 +17,6 @@ dev/preview.css
 Thumbs.db
 *.log
 .obsidian/
+
+# 编辑器本地配置（用户 m12779：不提交，写进 .gitignore）
+.vscode/
