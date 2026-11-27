@@ -749,22 +749,32 @@ export function FieldEditorPanel({
       const f: Field = { ...draft, id: draft.id || makeField(draft.type).id, name: finalName };
       if (["text", "select", "status", "multiselect"].includes(f.type) && !f.width) f.width = 160;
       store.mutate((db) => {
+        /* 插入位置：先算 fields 下标，再同步写进每个视图的 fieldOrder。
+           显示顺序只看 fieldOrder，之前只 push 到末尾 → 点「向左/向右插入列」都跑到最后一列后面。 */
+        let insertAt = db.fields.length;
+        let anchorId: string | null = null;
+        let beforeAnchor = false;
         if (afterId) {
           if (afterId.startsWith("__before__")) {
             const id = afterId.replace("__before__", "");
             const i = db.fields.findIndex((z) => z.id === id);
-            db.fields.splice(Math.max(0, i), 0, f);
+            insertAt = Math.max(0, i);
+            anchorId = id;
+            beforeAnchor = true;
           } else {
             const i = db.fields.findIndex((z) => z.id === afterId);
-            db.fields.splice(i + 1, 0, f);
+            insertAt = i < 0 ? db.fields.length : i + 1;
+            anchorId = afterId;
+            beforeAnchor = false;
           }
-        } else db.fields.push(f);
-        const t = db.views[0];
-        if (t && !t.fieldOrder) t.fieldOrder = db.fields.map((z) => z.id);
-        if (t?.fieldOrder && !t.fieldOrder.includes(f.id)) t.fieldOrder.push(f.id);
-        // 所有视图都要能看见新列（否则切视图会「新建失败」）
+        }
+        db.fields.splice(insertAt, 0, f);
         db.views.forEach((v) => {
-          if (v.fieldOrder && !v.fieldOrder.includes(f.id)) v.fieldOrder.push(f.id);
+          if (!Array.isArray(v.fieldOrder)) v.fieldOrder = db.fields.filter((z) => z.id !== f.id).map((z) => z.id);
+          if (v.fieldOrder.includes(f.id)) return;
+          const j = anchorId ? v.fieldOrder.indexOf(anchorId) : -1;
+          if (j >= 0) v.fieldOrder.splice(beforeAnchor ? j : j + 1, 0, f.id);
+          else v.fieldOrder.push(f.id);
         });
       });
       if (onCreated) onCreated(f.id);

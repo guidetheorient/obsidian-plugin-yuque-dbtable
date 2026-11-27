@@ -41,8 +41,61 @@ import {
   arrayMove,
   horizontalListSortingStrategy,
   useSortable,
+  verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+
+/** 行拖拽：dnd-kit（AGENTS §6）。tr 由这里出，拖拽柄（六点）很深，用 Context 把 listeners 传下去 */
+const RowHandleCtx = React.createContext<Record<string, any> | null>(null);
+/* 被拖行「跟随指针」的纵向位移：由 onDragMove 的 e.delta 写入。
+   不能直接用 useSortable 给的 transform —— 跨分组时它在别的 SortableContext 里算，
+   会把行翻译到错误的坐标（表现为「拖着拖着行就不见了」）。 */
+const RowDeltaCtx = React.createContext(0);
+
+function SortableRow({
+  id,
+  className,
+  children,
+  ...rest
+}: {
+  id: string;
+  className?: string;
+  children: React.ReactNode;
+} & React.HTMLAttributes<HTMLTableRowElement>) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
+  const liveDelta = React.useContext(RowDeltaCtx);
+  const style: React.CSSProperties = {
+    /* 与语雀一致：拖动中的行就是原行本身，跟着指针走（样式天然保留），源位置空出来。
+       位移用我们自己记的 delta，不使用 useSortable 的 transform（跨分组会算错坐标）。 */
+    transform: isDragging ? `translate3d(0px, ${liveDelta}px, 0px)` : CSS.Transform.toString(transform),
+    transition: transition || undefined,
+    zIndex: isDragging ? 120 : undefined,
+    position: "relative",
+  };
+  return (
+    <RowHandleCtx.Provider value={{ ...attributes, ...listeners }}>
+      <tr
+        {...rest}
+        ref={setNodeRef}
+        data-rid={id}
+        style={style}
+        className={(className || "") + (isDragging ? " is-dragging" : "")}
+      >
+        {children}
+      </tr>
+    </RowHandleCtx.Provider>
+  );
+}
+
+/** 行内的六点拖拽柄 */
+function RowGrip({ title }: { title: string }) {
+  const handle = React.useContext(RowHandleCtx);
+  return (
+    <span className="yq-g-slot is-hoverable yq-g-grip" title={title} {...(handle || {})}>
+      <Icon name="grip-vertical" size={16} />
+    </span>
+  );
+}
 
 
 interface GridProps {
@@ -167,15 +220,40 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
     });
   };
   const [dragHint, setDragHint] = useState<string | null>(null);
-  /** 行拖拽：自己跟手，只有被拖行有视觉变化，其它行不跳动 */
-  const [dragId, setDragId] = useState<string | null>(null);
-  const [dragOverId, setDragOverId] = useState<string | null>(null);
-  const rowAt = (x: number, y: number) => {
-    const el = document.elementFromPoint(x, y) as HTMLElement | null;
-    const tr = el?.closest("tr.yq-row") as HTMLElement | null;
-    return tr?.getAttribute("data-rid") || null;
+  /** 行拖拽：dnd-kit 垂直排序，每个分组一个 SortableContext；只对被拖行做视觉变化 */
+  const rowSensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
+  const clearRowDrag = () => {
+    setDragId(null);
+    setRowLine(null);
+    setRowDelta(0);
+    rowBase.current = null;
   };
-  const moveRow = (from: string, to: string) => {
+  const onRowDragEnd = (e: DragEndEvent) => {
+    const { active, over } = e;
+    if (!over) {
+      clearRowDrag();
+      return;
+    }
+    const from = String(active.id);
+    const to = String(over.id);
+    /* 落位线画在 over 的上沿还是下沿，由指针在 over 上半/下半决定（与语雀一致）。
+       这里按「松手瞬间」重新算一次，不能沿用 rowLine（over 可能刚变过，它是上一帧的）。 */
+    let before = false;
+    const overTr = document.querySelector(`tr.yq-row[data-rid="${to}"]`) as HTMLElement | null;
+    if (overTr) {
+      const r = overTr.getBoundingClientRect();
+      const act = e.activatorEvent as PointerEvent | undefined;
+      const pointerY = (act ? act.clientY : r.top) + (e.delta?.y || 0);
+      before = pointerY < r.top + r.height / 2;
+    } else if (rowLine && rowLine.overId === to) {
+      before = rowLine.before;
+    }
+    if (from !== to) moveRow(from, to, before);
+    /* mutate 之后必须再触发一次渲染，否则 dnd-kit 的 transform 复位而顺序没刷新（表现为「松手回到原位」） */
+    clearRowDrag();
+    bump((n) => n + 1);
+  };
+  const moveRow = (from: string, to: string, before: boolean) => {
     if (from === to) return;
     const hadSort = !!(view.sorts && view.sorts.length);
     const srcGroup = groups.find((gr) => gr.rows.some((r) => r.id === from));
@@ -183,21 +261,33 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
     const gf = view.groupBy ? fieldById(db, view.groupBy) : null;
     store.mutate((d) => {
       const dispIds = groups.flatMap((gr) => gr.rows.map((r) => r.id));
-      const rest = dispIds.filter((id) => id !== from);
+      if (dispIds.indexOf(from) < 0 || dispIds.indexOf(to) < 0) return;
+      /* 落位语义跟落位线一致：线在 over 上沿 = 插到它前面，下沿 = 插到它后面。
+         先摘掉自己再按目标下标插入，避免「拖到自己后面一行」时位置算错。 */
+      const rest = dispIds.filter((x) => x !== from);
       const at = rest.indexOf(to);
       if (at < 0) return;
-      rest.splice(at, 0, from);
+      rest.splice(before ? at : at + 1, 0, from);
       const byId = new Map(d.records.map((r) => [r.id, r] as const));
       const moved = byId.get(from);
       if (!moved) return;
       const sameGroup = !!srcGroup && !!targetGroup && srcGroup.key === targetGroup.key;
       if (gf && targetGroup && !sameGroup) {
-        if (gf.type === "select" || gf.type === "multiselect") {
+        if (gf.type === "select" || gf.type === "status" || gf.type === "multiselect") {
           if (targetGroup.optionId) moved.cells[gf.id] = targetGroup.optionId;
           else delete moved.cells[gf.id];
         } else if (gf.type === "text" || gf.type === "longtext") {
           if (targetGroup.key && targetGroup.key !== "__empty") moved.cells[gf.id] = targetGroup.label;
           else delete moved.cells[gf.id];
+        } else if (gf.type === "date" || gf.type === "createdTime" || gf.type === "modifiedTime") {
+          /* 日期分组：组 key 是 y-m-d，直接把该行日期改成目标组那一天 */
+          if (targetGroup.key === "__empty") delete moved.cells[gf.id];
+          else {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(targetGroup.key);
+            if (m) moved.cells[gf.id] = new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0).getTime();
+          }
+        } else if (gf.type === "checkbox") {
+          moved.cells[gf.id] = targetGroup.key === "true";
         }
       }
       const restRecs = d.records.filter((r) => !rest.includes(r.id));
@@ -212,26 +302,14 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
       setTimeout(() => setDragHint(null), 3200);
     }
   };
-  const startRowDrag = (e: React.PointerEvent, id: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setDragId(id);
-    setDragOverId(id);
-    const onMove = (ev: PointerEvent) => {
-      const rid = rowAt(ev.clientX, ev.clientY);
-      if (rid) setDragOverId(rid);
-    };
-    const onUp = (ev: PointerEvent) => {
-      document.removeEventListener("pointermove", onMove, true);
-      document.removeEventListener("pointerup", onUp, true);
-      const target = rowAt(ev.clientX, ev.clientY);
-      setDragId(null);
-      setDragOverId(null);
-      if (target && target !== id) moveRow(id, target);
-    };
-    document.addEventListener("pointermove", onMove, true);
-    document.addEventListener("pointerup", onUp, true);
-  };
+  const [dragId, setDragId] = useState<string | null>(null);
+  /** 行拖动落位线（语雀 `.ne-ui-table-row-moving-line`：2px 实线，宽度=行宽） */
+  const [rowLine, setRowLine] = useState<{ top: number; left: number; width: number; overId: string; before: boolean } | null>(null);
+  /** 被拖行跟随指针的纵向位移（px） */
+  const [rowDelta, setRowDelta] = useState(0);
+  const rowBase = React.useRef<{ left: number; top: number; width: number } | null>(null);
+  /** 行拖动落盘后强制刷新一次（mutate 只改数据，dnd-kit 复位后需要一次渲染才对上顺序） */
+  const [, bump] = useState(0);
   /** C06：折叠状态持久化在 view.collapsedGroups（不是内存），重开插件仍在 */
   const collapsedGroups = new Set<string>(view.collapsedGroups || []);
   const toggleGroup = (key: string) => {
@@ -1318,7 +1396,50 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
               </th>
             </tr>
           </thead>
-          <tbody>
+          <DndContext
+            sensors={rowSensors}
+            collisionDetection={closestCenter}
+            onDragStart={(e) => {
+              setDragId(String(e.active.id));
+              const sc = scrollRef.current;
+              const tr = document.querySelector(`tr.yq-row[data-rid="${e.active.id}"]`) as HTMLElement | null;
+              if (!sc || !tr) return;
+              const r = tr.getBoundingClientRect();
+              const c = sc.getBoundingClientRect();
+              rowBase.current = {
+                left: r.left - c.left + sc.scrollLeft,
+                top: r.top - c.top + sc.scrollTop,
+                width: r.width,
+              };
+            }}
+            onDragMove={(e) => {
+              /* 拖动中的行跟随指针（用 e.delta 自己算，跨分组也正确）；落点只画一条 2px 横线。
+                 线的位置 = 指针在目标行上半 → 目标行上沿（插到它前面）、下半 → 下沿（插到它后面） */
+              setRowDelta(Math.round(e.delta.y));
+              const sc = scrollRef.current;
+              if (!sc || !e.over) return;
+              const tr = document.querySelector(`tr.yq-row[data-rid="${e.over.id}"]`) as HTMLElement | null;
+              if (!tr) return;
+              const r = tr.getBoundingClientRect();
+              const c = sc.getBoundingClientRect();
+              const act = (e.activatorEvent as PointerEvent | undefined) || null;
+              const pointerY = (act ? act.clientY : r.top) + (e.delta.y || 0);
+              const before = pointerY < r.top + r.height / 2;
+              setRowLine({
+                top: Math.round((before ? r.top : r.bottom) - c.top + sc.scrollTop) - 1,
+                left: r.left - c.left + sc.scrollLeft,
+                width: r.width,
+                overId: String(e.over.id),
+                before,
+              });
+            }}
+            onDragEnd={onRowDragEnd}
+            onDragCancel={() => {
+              clearRowDrag();
+            }}
+          >
+            <RowDeltaCtx.Provider value={rowDelta}>
+            <tbody>
             {groups.filter((g) => g.rows.length > 0).map((g) => (
               <React.Fragment key={g.key}>
                 {view.groupBy && (
@@ -1340,34 +1461,24 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
                     </td>
                   </tr>
                 )}
-                {!collapsedGroups.has(g.key) &&
-                  g.rows.map((row) => {
+                {!collapsedGroups.has(g.key) && (
+                <SortableContext items={g.rows.map((r) => r.id)} strategy={verticalListSortingStrategy}>
+                {g.rows.map((row) => {
                   const globalRow = allRows.findIndex((r) => r.id === row.id);
                     const shown = allRows.findIndex((r) => r.id === row.id) + 1;
                     const realIdx = shown > 0 ? shown : db.records.indexOf(row) + 1;
                     const isSel = selected.has(row.id);
                     return (
-                      <tr
+                      <SortableRow
                         key={row.id}
-                        className={
-                          "yq-row" +
-                          (isSel ? " is-selected" : "") +
-                          (dragId === row.id ? " is-dragging" : "") +
-                          (dragOverId === row.id ? " is-drop" : "")
-                        }
-                        data-rid={row.id}
+                        id={row.id}
+                        className={"yq-row" + (isSel ? " is-selected" : "") + (dragId === row.id ? " is-dragging" : "")}
                         onContextMenu={(e) => rowMenu(e, row.id)}
                       >
                         <td className="yq-gutter">
                           <div className="yq-gutter-inner">
                             {/* 未勾选：拖拽 + 行号（行号占勾选框那一格）+ 展开，仅 hover 时整组出现 */}
-                            <span
-                              className="yq-g-slot is-hoverable yq-g-grip"
-                              title="拖拽排序"
-                              onPointerDown={(e) => startRowDrag(e, row.id)}
-                            >
-                              <Icon name="grip-vertical" size={16} />
-                            </span>
+                            <RowGrip title="拖拽排序" />
                             <span className="yq-g-slot yq-g-mid">
                               <span className="yq-row-no">{realIdx}</span>
                               <span className="yq-g-cb">
@@ -1464,9 +1575,11 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
                             <Icon name="panel-right-open" size={13} />
                           </button>
                         </td>
-                      </tr>
+                      </SortableRow>
                     );
                   })}
+                </SortableContext>
+                )}
                 {!collapsedGroups.has(g.key) && (
                   <tr className="yq-addrow">
                     <td className="yq-gutter">
@@ -1488,8 +1601,16 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
                 )}
               </React.Fragment>
             ))}
-          </tbody>
+            </tbody>
+            </RowDeltaCtx.Provider>
+          </DndContext>
         </table>
+        {rowLine && (
+          <div
+            className="yq-row-line"
+            style={{ top: rowLine.top, left: rowLine.left, width: rowLine.width }}
+          />
+        )}
       </div>
       <div className="yq-grid-foot">
         <span className="yq-foot-count">

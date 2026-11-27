@@ -4149,9 +4149,9 @@ textarea.yq-cell-input {
   border-color: #00b96b;
   box-shadow: none;
 }
-/* 行拖拽（dnd-kit sortable）：被拖行半透明 + 轻阴影，其它行由 transform 实时让位 */
-.yq-table tbody tr.yq-row.is-dragging > td {
-  opacity: 0.6;
+/* 行拖拽（dnd-kit sortable）：拖动中的行 = 原行本身（平移跟随指针，样式全部保留），源位置自然空出 */
+.yq-table tbody tr.yq-row.is-dragging {
+  z-index: 120;
 }
 .yq-g-grip {
   cursor: grab;
@@ -4493,4 +4493,34 @@ textarea.yq-cell-input {
   pointer-events: auto !important;
   color: #a8aaa9 !important;
   font-size: 12px !important;
+}
+
+/* 行拖动落位线：语雀 .ne-ui-table-row-moving-line = height 2px / rgba(47,142,244) / pointer-events none */
+.yq-row-line {
+  position: absolute;
+  z-index: 401;
+  height: 2px;
+  pointer-events: none;
+  background: #2f8ef4;
+}
+
+/* 拖动中的行：整行淡灰底（含固定列与行首 gutter）。AGENTS 3.1：行/列底色必须显式覆盖冻结列 */
+.yq-table tbody tr.yq-row.is-dragging > td,
+/* gutter 自带 `background: var(--yq-bg) !important`，这里必须同时 !important 才能压过它（同重要级比特异性） */
+.yq-table tbody tr.yq-row.is-dragging > td
+{
+  background-image: linear-gradient(rgba(0, 0, 0, 0.045), rgba(0, 0, 0, 0.045));
+  box-shadow: none;
+}
+.yq-table tbody tr.yq-row.is-dragging > td.yq-gutter,
+.yq-table tbody tr.yq-row.is-dragging > td.yq-cell.is-frozen {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.045), rgba(0, 0, 0, 0.045)) !important;
+}
+.theme-dark .yq-table tbody tr.yq-row.is-dragging > td,
+.theme-dark .yq-table tbody tr.yq-row.is-dragging > td {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.07));
+}
+.theme-dark .yq-table tbody tr.yq-row.is-dragging > td.yq-gutter,
+.theme-dark .yq-table tbody tr.yq-row.is-dragging > td.yq-cell.is-frozen {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.07)) !important;
 }
