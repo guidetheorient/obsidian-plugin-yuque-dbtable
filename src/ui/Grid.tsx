@@ -28,6 +28,21 @@ import {
   ExpandAltOutlined,
 } from "@ant-design/icons";
 import { TextColorIcon } from "./TextColorIcon";
+import {
+  DndContext,
+  DragEndEvent,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  horizontalListSortingStrategy,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 
 
 interface GridProps {
@@ -38,6 +53,61 @@ interface GridProps {
 
 type EditState = { rowId: string; fieldId: string; seed?: string } | null;
 
+/** 表头单元格：用 dnd-kit 做列拖动换位（AGENTS §6：拖拽一律走 dnd-kit） */
+function SortableTh({
+  f,
+  fi,
+  isSel,
+  isOrigin,
+  onSelect,
+  onMenu,
+  onCaret,
+  onResizeStart,
+}: {
+  f: Field;
+  fi: number;
+  isSel: boolean;
+  isOrigin?: boolean;
+  onSelect: () => void;
+  onMenu: (e: React.MouseEvent) => void;
+  onCaret: (e: React.MouseEvent) => void;
+  onResizeStart: (e: React.MouseEvent, f: Field) => void;
+}) {
+  const { attributes, listeners, setNodeRef, isDragging } = useSortable({ id: f.id });
+  return (
+    <th
+      ref={setNodeRef}
+      data-fid={f.id}
+      className={
+        "yq-th" +
+        (["number", "progress"].includes(f.type) ? " is-num" : "") +
+        (fi === 0 ? " is-frozen" : "") +
+        (isSel ? " is-sel" : "") +
+        (isOrigin ? " is-col-origin" : "") +
+        (isDragging ? " is-dragging" : "")
+      }
+      onClick={onSelect}
+      onContextMenu={onMenu}
+    >
+      <span className="yq-th-inner" {...attributes} {...listeners}>
+        <Icon name={TYPE_ICON[f.type]} size={13} className="yq-th-ico" />
+        <span className="yq-th-name">{f.name}</span>
+      </span>
+      <button
+        className="yq-th-caret"
+        title="列菜单"
+        onClick={(e) => {
+          e.stopPropagation();
+          onCaret(e);
+        }}
+      >
+        <span className="yq-th-caret-tri" />
+      </button>
+      <span className="yq-col-resize" onMouseDown={(e) => onResizeStart(e, f)} />
+    </th>
+  );
+}
+
 export function Grid({ app, store, onOpenDetail }: GridProps) {
   const db = store.db;
   const view = store.view;
@@ -45,6 +115,57 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
   const groups = queryRows(db, view);
   /** 行拖拽排序：分组视图顺序由分组派生，禁用拖动；有排序时拖动会切换成手动顺序 */
   const dragDisabled = false;
+  /* 列拖动换位：dnd-kit（水平排序），落盘到 view.fieldOrder；第 1 列永远是冻结列，所以拖到最前即自动成为固定列 */
+  const colSensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
+  /** 拖动时：① 跟随鼠标的「整列淡蓝幽灵」（含表头）② 最终落位的 2px 蓝线；其他列完全不动 */
+  const [colGhost, setColGhost] = useState<{ left: number; width: number; height: number; label: string; icon: string } | null>(null);
+  const [colLine, setColLine] = useState<{ left: number; height: number } | null>(null);
+  /** 被拖列的原位置：保留淡青底色（语雀做法，rgba(94,211,217,.12)） */
+  const [colDragId, setColDragId] = useState<string | null>(null);
+  const ghostBase = useRef<{ left: number; width: number; height: number; top: number } | null>(null);
+  const measureBase = (fid: string | null) => {
+    if (!fid) return null;
+    const sc = scrollRef.current;
+    if (!sc) return null;
+    const th = sc.querySelector(`.yq-table th[data-fid="${fid}"]`) as HTMLElement | null;
+    const table = sc.querySelector(".yq-table") as HTMLElement | null;
+    if (!th || !table) return null;
+    const r = th.getBoundingClientRect();
+    const s = sc.getBoundingClientRect();
+    const t = table.getBoundingClientRect();
+    return {
+      left: r.left - s.left + sc.scrollLeft,
+      width: r.width,
+      height: t.height,
+      top: t.top - s.top + sc.scrollTop,
+    };
+  };
+  /** 落位线：往右拖落在目标列右缘，往左拖落在目标列左缘 */
+  const measureLine = (fid: string, dir: number) => {
+    const b = measureBase(fid);
+    if (!b) return null;
+    return { left: dir > 0 ? b.left + b.width : b.left, height: b.height };
+  };
+  const onColDragEnd = (e: DragEndEvent) => {
+    const { active, over } = e;
+    setColGhost(null);
+    setColLine(null);
+    setColDragId(null);
+    ghostBase.current = null;
+    if (!over || active.id === over.id) return;
+    const ids = fields.map((f) => f.id);
+    const from = ids.indexOf(String(active.id));
+    const to = ids.indexOf(String(over.id));
+    if (from < 0 || to < 0) return;
+    const next = arrayMove(ids, from, to);
+    store.update((d) => {
+      const v = d.views.find((x) => x.id === view.id);
+      if (!v) return;
+      const base = v.fieldOrder && v.fieldOrder.length ? v.fieldOrder : d.fields.map((f) => f.id);
+      const rest = base.filter((id) => next.indexOf(id) < 0);
+      v.fieldOrder = next.concat(rest);
+    });
+  };
   const [dragHint, setDragHint] = useState<string | null>(null);
   /** 行拖拽：自己跟手，只有被拖行有视觉变化，其它行不跳动 */
   const [dragId, setDragId] = useState<string | null>(null);
@@ -157,6 +278,7 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
   };
   const { menu, open: openMenu, close: closeMenu } = useMenuState<{ rowId?: string; fieldId?: string }>();
   const bodyRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!menu) return;
@@ -1074,7 +1196,20 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
   return (
     <div className={"yq-grid-wrap yq-rh-" + view.rowHeight} ref={bodyRef}>
       {/* 语雀没有浮动操作条：选中数量显示在表格底部状态栏，删除走右键菜单 */}
-      <div className="yq-grid-scroll">
+      <div className={"yq-grid-scroll" + (colGhost ? " is-col-dragging" : "")} ref={scrollRef}>
+        {colGhost && (
+          /* 语雀实测：幽灵列带一份表头副本（图标+列名），随整列一起 0.3 半透明 */
+          <div
+            className="yq-col-ghost"
+            style={{ left: colGhost.left, top: colGhost.top, width: colGhost.width, height: colGhost.height }}
+          >
+            <div className="yq-col-ghost-head">
+              <Icon name={colGhost.icon} size={13} />
+              <span>{colGhost.label}</span>
+            </div>
+          </div>
+        )}
+        {colLine && <div className="yq-col-line" style={{ left: colLine.left, height: colLine.height }} />}
         <table
           className="yq-table"
           style={{
@@ -1106,48 +1241,69 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
                   <span className="yq-g-slot" />
                 </div>
               </th>
-              {fields.map((f, fi) => (
-                <th
-                  key={f.id}
-                  data-fid={f.id}
-                  className={
-                    "yq-th" +
-                    (["number", "progress"].includes(f.type) ? " is-num" : "") +
-                    (fi === 0 ? " is-frozen" : "") +
-                    (colSel === f.id ? " is-sel" : "")
+              <DndContext
+                sensors={colSensors}
+                collisionDetection={closestCenter}
+                onDragStart={(e) => {
+                  const base = measureBase(String(e.active.id));
+                  ghostBase.current = base;
+                  setColDragId(String(e.active.id));
+                  if (base) {
+                    const f = fields.find((x) => x.id === String(e.active.id));
+                    setColGhost({ ...base, label: f?.name || "", icon: f ? TYPE_ICON[f.type] : "" });
+                    setColLine({ left: base.left, height: base.height });
                   }
-                  onClick={() => {
-                    // 语雀：左键点表头 = 选中整列（表头淡青 + 该列首格选中、其余淡青）
-                    setColSel(f.id);
-                    setEditing(null);
-                    setExpanded(null);
-                    setRangeAnchor(null);
-                    const first = allRows[0];
-                    setFocusCell(first ? { rowId: first.id, fieldId: f.id } : null);
-                  }}
-                  onContextMenu={(e) => fieldMenu(e, f)}
-                >
-                  <span className="yq-th-inner">
-                    <Icon name={TYPE_ICON[f.type]} size={13} className="yq-th-ico" />
-                    <span className="yq-th-name">{f.name}</span>
-                  </span>
-                  <button
-                    className="yq-th-caret"
-                    title="列菜单"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setColSel(f.id);
-                      setEditing(null);
-                      setExpanded(null);
-                      setRangeAnchor(null);
-                      fieldMenu(e as any, f);
-                    }}
-                  >
-                    <span className="yq-th-caret-tri" />
-                  </button>
-                  <span className="yq-col-resize" onMouseDown={(e) => onResizeStart(e, f)} />
-                </th>
-              ))}
+                }}
+                onDragMove={(e) => {
+                  const base = ghostBase.current;
+                  if (!base) return;
+                  setColGhost((g) => (g ? { ...g, left: base.left + e.delta.x } : g));
+                }}
+                onDragOver={(e) => {
+                  const b = ghostBase.current;
+                  if (!e.over || !b) return;
+                  const target = measureBase(String(e.over.id));
+                  if (!target) return;
+                  setColLine(measureLine(String(e.over.id), target.left >= b.left ? 1 : -1));
+                }}
+                onDragCancel={() => {
+                  setColGhost(null);
+                  setColLine(null);
+                  setColDragId(null);
+                  ghostBase.current = null;
+                }}
+                onDragEnd={onColDragEnd}
+              >
+                <SortableContext items={fields.map((f) => f.id)} strategy={horizontalListSortingStrategy}>
+                  {fields.map((f, fi) => (
+                    <SortableTh
+                      key={f.id}
+                      f={f}
+                      fi={fi}
+                      isSel={colSel === f.id}
+                      isOrigin={colDragId === f.id}
+                      onSelect={() => {
+                        // 语雀：左键点表头 = 选中整列（表头淡青 + 该列首格选中、其余淡青）
+                        setColSel(f.id);
+                        setEditing(null);
+                        setExpanded(null);
+                        setRangeAnchor(null);
+                        const first = allRows[0];
+                        setFocusCell(first ? { rowId: first.id, fieldId: f.id } : null);
+                      }}
+                      onMenu={(e) => fieldMenu(e, f)}
+                      onCaret={(e) => {
+                        setColSel(f.id);
+                        setEditing(null);
+                        setExpanded(null);
+                        setRangeAnchor(null);
+                        fieldMenu(e as any, f);
+                      }}
+                      onResizeStart={onResizeStart}
+                    />
+                  ))}
+                </SortableContext>
+              </DndContext>
               <th className="yq-th-add">
                 <button
                   className="yq-addcol-btn"
@@ -1251,6 +1407,7 @@ export function Grid({ app, store, onOpenDetail }: GridProps) {
                                 (multiSel && inSelection(globalRow, fi) ? " is-range-sel" : "") +
                                 (globalRow === rowTintRow && !isFocused ? " is-row-sel" : "") +
                           (colSel === f.id && globalRow > 0 ? " is-col-sel" : "") +
+                          (colDragId === f.id ? " is-col-origin" : "") +
                           (dupSets[f.id]?.has(cellRawText(db, f, row)) ? " is-dup" : "") +
                                 (fillPrev(globalRow, fi) ? " is-fill-preview" : "") +
                                 (fi === 0 ? " is-frozen" : "") +

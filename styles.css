@@ -435,6 +435,81 @@
   gap: 6px;
   padding: 0 8px;
   overflow: hidden;
+  cursor: grab;
+}
+/* 列拖动：① 跟随鼠标的整列淡蓝幽灵（含表头）② 落位线 */
+.yq-grid-scroll {
+  position: relative;
+}
+.yq-col-ghost {
+  position: absolute;
+  /* 必须盖过 sticky 表头（th z-index 80 / is-dragging 90），否则幽灵列的表头段会被表头压住 */
+  z-index: 160;
+  /* 语雀实测：overlay 的 pointer-events 是 auto —— 幽灵列要拦住指针，
+     否则底下的表头会出 hover（▾ 三角）、单元格会变光标 */
+  pointer-events: auto;
+  cursor: grabbing;
+  /* 语雀实测：幽灵列 = #81BBF8 叠 opacity .3，无边框，整表高（含表头） */
+  background: #81bbf8;
+  opacity: 0.3;
+  border: 0;
+}
+/* 拖动全程：光标统一为抓取态，表头不再弹 ▾、不再有 hover 底色 */
+.yq-grid-scroll.is-col-dragging,
+.yq-grid-scroll.is-col-dragging .yq-table,
+.yq-grid-scroll.is-col-dragging .yq-table th,
+.yq-grid-scroll.is-col-dragging .yq-table td {
+  cursor: grabbing;
+}
+.yq-grid-scroll.is-col-dragging .yq-th-caret {
+  display: none !important;
+}
+.yq-grid-scroll.is-col-dragging .yq-table thead th.yq-th:hover {
+  background-image: none;
+}
+/* 幽灵列的表头副本：与语雀一样随整列 0.3 半透明，不再额外加底色 */
+.yq-col-ghost-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 8px;
+  color: #262626;
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.yq-col-line {
+  position: absolute;
+  top: 0;
+  z-index: 161;
+  width: 2px;
+  margin-left: -1px;
+  background: #2f8ef4;
+  pointer-events: none;
+}
+.theme-dark .yq-col-ghost {
+  background: rgba(47, 142, 244, 0.2);
+}
+/* 拖动中：被拖列原位置用「选中列」的淡青（语雀实测 .1），冻结列同样叠色 */
+.yq-table > thead > tr > th.yq-th.is-col-origin,
+.yq-table > tbody > tr > td.yq-cell.is-col-origin,
+.yq-table > tbody > tr > td.yq-cell.is-col-origin.is-frozen {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.1), rgba(94, 211, 217, 0.1));
+}
+.theme-dark .yq-table > thead > tr > th.yq-th.is-col-origin,
+.theme-dark .yq-table > tbody > tr > td.yq-cell.is-col-origin,
+.theme-dark .yq-table > tbody > tr > td.yq-cell.is-col-origin.is-frozen {
+  background-image: linear-gradient(rgba(94, 211, 217, 0.2), rgba(94, 211, 217, 0.2));
+}
+/* 拖动中：被拖列本身淡出，视觉上「移到」幽灵列上 */
+.yq-table > thead > tr > th.yq-th.is-dragging {
+  /* 低于幽灵列（160），这样被拖列的实体表头不会压住幽灵列的表头段 */
+  z-index: 90;
+  cursor: grabbing;
+}
+.yq-table > thead > tr > th.yq-th.is-dragging .yq-th-inner {
+  cursor: grabbing;
 }
 .yq-th-ico {
   color: var(--yq-text-3);

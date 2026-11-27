@@ -1,6 +1,6 @@
 {
   "name": "obsidian-yuque-database",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Yuque-style multi-dimensional table for Obsidian",
   "main": "main.js",
   "scripts": {
